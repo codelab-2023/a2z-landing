@@ -72,7 +72,7 @@ export default function BranchesPage() {
   ];
 
   return (
-    <div className="pt-16 sm:pt-28 pb-10 sm:pb-20 bg-white dark:bg-[#030712] transition-colors">
+    <div className="pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-20 bg-white dark:bg-[#030712] transition-colors">
       <SEO
         title="7 Branches Across India | Best E-Commerce Service Provider Company | A2Z Aaradhya"
         description="Visit A2Z Aaradhya regional branches in Surat (Simada, Katargam, Adajan, Bhatar), Ahmedabad, Rajkot &amp; Delhi. Localized marketplace management and on-ground support for GST registered sellers &amp; brands."

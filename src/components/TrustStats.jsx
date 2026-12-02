@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Building2, Users, ShoppingBag, ShieldCheck, Award, MapPin } from 'lucide-react';
+import { Users, ShoppingBag, Award, MapPin } from 'lucide-react';
 import AnimateOnScroll from './AnimateOnScroll';
 
 function AnimatedCounter({ value }) {
@@ -67,7 +67,7 @@ export default function TrustStats() {
       sub: "Onboarded & scaled across India's top marketplaces",
       iconBg: 'bg-white',
       iconColor: 'text-[#166B82]',
-      valuColor: 'text-[#166B82]',
+      valuColor: 'text-[#166B82]'
     },
     {
       icon: Users,
@@ -76,7 +76,7 @@ export default function TrustStats() {
       sub: "Daily optimized for top sales, ads & ranking",
       iconBg: 'bg-white',
       iconColor: 'text-[#166B82]',
-      valuColor: 'text-[#166B82]',
+      valuColor: 'text-[#166B82]'
     },
     {
       icon: Award,
@@ -85,7 +85,7 @@ export default function TrustStats() {
       sub: "Certified specialists for Amazon, Flipkart & Myntra",
       iconBg: 'bg-white',
       iconColor: 'text-[#166B82]',
-      valuColor: 'text-[#166B82]',
+      valuColor: 'text-[#166B82]'
     },
     {
       icon: MapPin,
@@ -94,7 +94,7 @@ export default function TrustStats() {
       sub: "Local on-ground seller support across retail hubs",
       iconBg: 'bg-white',
       iconColor: 'text-[#166B82]',
-      valuColor: 'text-[#166B82]',
+      valuColor: 'text-[#166B82]'
     },
   ];
 

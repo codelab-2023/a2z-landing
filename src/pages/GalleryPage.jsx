@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import AnimateOnScroll from '../components/AnimateOnScroll';
 import SEO from '../components/SEO';
-import { Images, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import img1 from '../images/Gallery/1.webp';
 import img2 from '../images/Gallery/2.webp';
@@ -65,7 +65,7 @@ export default function GalleryPage() {
   }, [currentIndex, handlePrev, handleNext]);
 
   return (
-    <div className="pt-16 sm:pt-28 pb-10 sm:pb-20 space-y-8 sm:space-y-12">
+    <div className="pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-20 space-y-8 sm:space-y-12">
       <SEO
         title="Company Gallery & Regional Workspace Tour | A2Z Aaradhya"
         description="Take a visual tour of A2Z Aaradhya offices, team culture, strategy meetings, seller masterclasses, and national award ceremonies."

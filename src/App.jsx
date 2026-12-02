@@ -24,6 +24,19 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 
+// 9 Dedicated Individual Service Pages (Code-split for instant FCP)
+const AmazonServicePage = lazy(() => import('./pages/services/AmazonServicePage'));
+const MyntraServicePage = lazy(() => import('./pages/services/MyntraServicePage'));
+const FlipkartServicePage = lazy(() => import('./pages/services/FlipkartServicePage'));
+const MeeshoServicePage = lazy(() => import('./pages/services/MeeshoServicePage'));
+const SocialMediaServicePage = lazy(() => import('./pages/services/SocialMediaServicePage'));
+const WebDevelopmentServicePage = lazy(() => import('./pages/services/WebDevelopmentServicePage'));
+const ShopifyDevelopmentPage = lazy(() => import('./pages/services/ShopifyDevelopmentPage'));
+const WordPressDevelopmentPage = lazy(() => import('./pages/services/WordPressDevelopmentPage'));
+const AmazonBrandStorePage = lazy(() => import('./pages/services/AmazonBrandStorePage'));
+const NewSellerSetupPage = lazy(() => import('./pages/services/NewSellerSetupPage'));
+const AccountReinstatementPage = lazy(() => import('./pages/services/AccountReinstatementPage'));
+
 // Sleek lightweight loading spinner for fast transitions
 function PageLoadingFallback() {
   return (
@@ -66,6 +79,37 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage onOpenModal={handleOpenModal} />} />
               <Route path="/services" element={<ServicesPage onOpenModal={handleOpenModal} />} />
+
+              {/* 9 Dedicated Individual Service Pages */}
+              <Route path="/services/amazon-account-management" element={<AmazonServicePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/amazon" element={<Navigate to="/services/amazon-account-management" replace />} />
+
+              <Route path="/services/myntra-account-management" element={<MyntraServicePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/myntra" element={<Navigate to="/services/myntra-account-management" replace />} />
+
+              <Route path="/services/flipkart-account-management" element={<FlipkartServicePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/flipkart" element={<Navigate to="/services/flipkart-account-management" replace />} />
+
+              <Route path="/services/meesho-account-management" element={<MeeshoServicePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/meesho" element={<Navigate to="/services/meesho-account-management" replace />} />
+
+              <Route path="/services/social-media-management" element={<SocialMediaServicePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/social-media" element={<Navigate to="/services/social-media-management" replace />} />
+
+              <Route path="/services/website-development" element={<WebDevelopmentServicePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/web-development" element={<Navigate to="/services/website-development" replace />} />
+              <Route path="/services/shopify-development" element={<ShopifyDevelopmentPage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/wordpress-development" element={<WordPressDevelopmentPage onOpenModal={handleOpenModal} />} />
+
+              <Route path="/services/amazon-brand-store" element={<AmazonBrandStorePage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/brand-store" element={<Navigate to="/services/amazon-brand-store" replace />} />
+
+              <Route path="/services/new-seller-setup" element={<NewSellerSetupPage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/3months-free" element={<Navigate to="/services/new-seller-setup" replace />} />
+
+              <Route path="/services/account-reinstatement" element={<AccountReinstatementPage onOpenModal={handleOpenModal} />} />
+              <Route path="/services/reinstatement" element={<Navigate to="/services/account-reinstatement" replace />} />
+
               <Route path="/about" element={<AboutPage onOpenModal={handleOpenModal} />} />
               <Route path="/about/team" element={<TeamPage />} />
               <Route path="/about/awards" element={<AwardsPage />} />

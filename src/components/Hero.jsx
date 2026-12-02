@@ -10,7 +10,7 @@ import {
   Activity,
 } from 'lucide-react';
 import {
-  AmazonIcon, FlipkartIcon, MeeshoIcon, MyntraIcon,
+  AmazonIcon, FlipkartIcon, MeeshoIcon,
   AmazonLogo, FlipkartLogo, MeeshoLogo, MyntraLogo,
 } from './PlatformLogos';
 
@@ -25,11 +25,11 @@ export default function Hero({ onOpenModal }) {
       <div className="sm:hidden absolute top-4 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-[radial-gradient(circle,rgba(22,107,130,0.18)_0%,transparent_70%)] pointer-events-none" />
 
       {/* Main content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-40 w-full pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
           {/* ── LEFT COLUMN ── */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left relative z-40">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left relative z-10">
 
             {/* Trust Badge */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#166B82]/20 shadow-sm text-xs font-bold animate-slide-in-up">
@@ -46,8 +46,8 @@ export default function Hero({ onOpenModal }) {
             </div>
 
             {/* Headline */}
-            <div className="animate-slide-in-up animate-delay-100 relative z-40">
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#0B3B48] leading-[1.12] relative z-40">
+            <div className="animate-slide-in-up animate-delay-100 relative z-10">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#0B3B48] leading-[1.12] relative z-10">
                 Grow Your Brand on{' '}
                 <span className="bg-gradient-to-r from-[#166B82] to-[#9ED6CD] bg-clip-text text-transparent">
                   Every Marketplace

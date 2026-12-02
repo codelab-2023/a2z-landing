@@ -8,28 +8,31 @@ export const THEMES = {
 };
 
 const ThemeContext = createContext({
-  theme: 'snow',
+  theme: 'normal',
   setTheme: () => {},
-  themeConfig: THEMES.snow,
+  themeConfig: THEMES.normal,
   darkMode: false,
   toggleDarkMode: () => {},
 });
 
 export function ThemeProvider({ children }) {
-  // ── Seasonal theme ──────────────────────────────────────────────────────
-  const [theme, setThemeState] = useState('snow');
-
-  const setTheme = (t) => setThemeState(t);
-
-  // ── Dark / Light mode ───────────────────────────────────────────────────
-  const [darkMode, setDarkMode] = useState(() => {
-    // Default to DARK MODE on first visit; respect user's explicit preference if saved
-    const saved = localStorage.getItem('a2z-dark');
-    if (saved !== null) {
-      return saved === 'true';
+  // ── Seasonal theme (Defaults to Winter Snow) ──────────────────────────────
+  const [theme, setThemeState] = useState(() => {
+    const saved = localStorage.getItem('a2z-theme');
+    if (!saved || saved === 'normal') {
+      localStorage.setItem('a2z-theme', 'snow');
+      return 'snow';
     }
-    return true; // Default dark mode on startup
+    return saved;
   });
+
+  const setTheme = (t) => {
+    setThemeState(t);
+    localStorage.setItem('a2z-theme', t);
+  };
+
+  // ── Dark / Light mode (Always starts in Light Mode on startup) ──────────
+  const [darkMode, setDarkMode] = useState(false);
 
   // Apply / remove 'dark' class on <html> whenever darkMode changes
   useEffect(() => {
@@ -39,7 +42,6 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('a2z-dark', darkMode);
   }, [darkMode]);
 
   const toggleDarkMode = () => setDarkMode((prev) => !prev);

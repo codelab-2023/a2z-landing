@@ -5,14 +5,12 @@ import amazonLogoWhitePng from '../images/platforms/amazon-official-partner-logo
 import flipkartLogoPng from '../images/platforms/flipkart-growth-specialist-logo.webp';
 import meeshoLogoPng from '../images/platforms/meesho-high-volume-partner-logo.webp';
 import meeshoPinkLogoPng from '../images/platforms/meesho-pink-logo-transparent.webp';
-import myntraLogoPng from '../images/platforms/myntra-official-partner-logo.webp';
 
 // Platform Icons from src/images/platforms
 import amazonIconPng from '../images/platforms/amazon-seller-central-icon.webp';
 import amazonIconWhitePng from '../images/platforms/amazon-seller-central-icon-white.webp';
 import flipkartIconPng from '../images/platforms/flipkart-seller-hub-icon.webp';
 import meeshoIconPng from '../images/platforms/meesho-supplier-panel-icon.webp';
-import myntraIconPng from '../images/platforms/myntra-seller-partner-icon.webp';
 import myntraTransparentPng from '../images/platforms/myntra-logo-icon-transparent.webp';
 
 // ── WORDMARK LOGOS (Optimized: Eager + Async Decoding for Instant Render) ──

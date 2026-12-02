@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Phone, Mail, Send, CheckCircle2, ShieldCheck, Clock,
+  Phone, Mail, CheckCircle2, ShieldCheck, Clock,
   AlertCircle, AlertTriangle, Instagram, Facebook, Linkedin, Youtube, ExternalLink
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
@@ -19,7 +19,7 @@ export default function ContactPage() {
     city: '',
     marketplace: '1. Amazon Account Management',
     message: '',
-    botTrap: '',
+    botTrap: ''
   });
 
   const [errorMsg, setErrorMsg] = useState('');
@@ -67,7 +67,7 @@ export default function ContactPage() {
         content_name: 'Contact Page Strategy Form',
         content_category: formData.marketplace || 'Marketplace Consultation',
         currency: 'INR',
-        value: 0,
+        value: 0
       });
     }
 
@@ -75,7 +75,7 @@ export default function ContactPage() {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'generate_lead', {
         event_category: 'Form',
-        event_label: 'Contact Page Strategy Form',
+        event_label: 'Contact Page Strategy Form'
       });
     }
 
@@ -87,7 +87,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-16 sm:pt-28 pb-10 sm:pb-20 space-y-10 sm:space-y-16">
+    <div>
       <SEO
         title="Contact Us &amp; Book Free Account Strategy (GST Sellers &amp; New Brands) | A2Z Aaradhya"
         description="Connect with A2Z Aaradhya senior marketplace consultants. Priority onboarding for GST registered businesses, manufacturers &amp; brands + complete setup support for new sellers. Call +91-9737891687."
@@ -100,7 +100,7 @@ export default function ContactPage() {
       />
 
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200 py-16">
+      <section className="bg-gradient-to-b from-slate-50 to-white dark:from-[#0B1322] dark:to-[#070D18] border-b border-slate-200 dark:border-slate-800 pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#166B82]/10 border border-[#166B82]/20 text-[#166B82] text-xs font-extrabold uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -457,7 +457,7 @@ export default function ContactPage() {
                         city: '',
                         marketplace: 'Amazon',
                         message: '',
-                        botTrap: '',
+                        botTrap: ''
                       });
                     }}
                     className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-sm transition-all"

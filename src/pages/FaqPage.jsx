@@ -4,11 +4,7 @@ import {
   Search,
   ChevronDown,
   Sparkles,
-  CheckCircle2,
-  ArrowRight,
-  Phone,
   X,
-  Store,
   Layers
 } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -25,7 +21,7 @@ export const top10Faqs = [
 However, if you are a beginner, artisan, weaver, or manufacturer who does not have a GST number yet:
 • A2Z Aaradhya provides complete end-to-end guidance to obtain your GST registration, trade license, and business documentation.
 • While your GST application is being processed, our team simultaneously prepares your brand identity, product photos, size charts, and catalog templates.
-• As soon as your GST number is issued, our priority onboarding specialists take your seller accounts live within 24 to 48 hours without delay.`,
+• As soon as your GST number is issued, our priority onboarding specialists take your seller accounts live within 24 to 48 hours without delay.`
   },
 
   // ── Q2: MYNTRA FASHION DETAILS ──
@@ -37,7 +33,7 @@ However, if you are a beginner, artisan, weaver, or manufacturer who does not ha
 • PPMP vs FBN Fulfillment Setup:
    - PPMP (Seller Fulfilled): Orders dispatched directly from your factory/warehouse using Myntra logistics (Ekart/Shadowfax).
    - FBN (Fulfilled by Myntra): Bulk-shipping to Myntra fulfillment centers to earn the 'Myntra Assured' badge and 24-48 hr customer delivery.
-• EORS & Festival Campaigns: Strategic participation in Myntra End of Reason Sale (EORS) and Big Fashion Festival with deal nominations and Myntra PLA sponsored ads.`,
+• EORS & Festival Campaigns: Strategic participation in Myntra End of Reason Sale (EORS) and Big Fashion Festival with deal nominations and Myntra PLA sponsored ads.`
   },
 
   // ── Q3: AMAZON 3 MONTHS FREE OFFER ──
@@ -50,7 +46,7 @@ What is included 100% Free:
 • Professional SEO cataloging for your first 50 product listings.
 • Amazon A+ Enhanced Brand Content (EBC) and Brand Storefront design.
 • Initial Sponsored Ads (PPC) keyword strategy and launch budgeting.
-• 3 full months of dedicated hands-on account management by a certified senior manager with zero agency fees and no revenue share.`,
+• 3 full months of dedicated hands-on account management by a certified senior manager with zero agency fees and no revenue share.`
   },
 
   // ── Q4: FLIPKART GROWTH & F-ASSURED ──
@@ -59,7 +55,7 @@ What is included 100% Free:
     answer: `Flipkart favors sellers with fast fulfillment speed and high inventory reliability. A2Z Aaradhya scales your Flipkart account through:
 • Seller Tier Upgrades: Advancing your tier from Bronze to Silver and Gold by maintaining >98% on-time dispatch and <1.5% seller cancellation rates.
 • Flipkart Assured (f-Assured): Setting up Smart Fulfillment and onboarding your inventory to Flipkart Fulfillment Centers, unlocking the f-Assured trust badge which yields up to 3x higher search visibility.
-• PLA & PCA Ads Management: Managing Product Listing Ads and festive promotions for Big Billion Days and Super Saver Days with targeted keyword bidding.`,
+• PLA & PCA Ads Management: Managing Product Listing Ads and festive promotions for Big Billion Days and Super Saver Days with targeted keyword bidding.`
   },
 
   // ── Q5: MEESHO SCALING & 0% COMMISSION ──
@@ -69,7 +65,7 @@ What is included 100% Free:
 
 How A2Z Aaradhya scales your Meesho account:
 • Pricing Strategy: Formulating smart price points considering zero commission while accounting for packaging and courier returns.
-• Rapid Dispatch SLA: Managing daily packing queues to ensure dispatch within Meesho's strict 24-hour window, preventing cancellation penalties and safeguarding supplier scores.`,
+• Rapid Dispatch SLA: Managing daily packing queues to ensure dispatch within Meesho's strict 24-hour window, preventing cancellation penalties and safeguarding supplier scores.`
   },
 
   // ── Q6: DAILY ACCOUNT MANAGEMENT OPERATIONS ──
@@ -79,7 +75,7 @@ How A2Z Aaradhya scales your Meesho account:
 • ROI-Driven PPC Advertising: Daily bid optimization, keyword harvesting, and negative keyword pruning to maintain target ACoS/ROAS.
 • Buy Box & Competitor Defense: Defending your Buy Box against unauthorized listing hijackers and monitoring competitor price drops.
 • Inventory Health Monitoring: Tracking fast-moving SKUs, restock alerts, stranded inventory, and warehouse inbound shipments.
-• Review & Reputation Management: Prompt resolution of customer queries, negative feedback mitigation, and listing optimization.`,
+• Review & Reputation Management: Prompt resolution of customer queries, negative feedback mitigation, and listing optimization.`
   },
 
   // ── Q7: RETURN & RTO REDUCTION SYSTEM ──
@@ -89,7 +85,7 @@ How A2Z Aaradhya scales your Meesho account:
 1. Precise Measurement Size Charts: Localized garment measurement charts (chest, waist, hip, length, fabric stretch percentage) to eliminate size confusion.
 2. Color & Fabric Accuracy: High-fidelity product photography ensuring textures and colors match reality, preventing 'color mismatch' disputes.
 3. Defect & Review Auditing: Analyzing weekly return comments to pinpoint and pause poorly fitting or defect-prone styles before they cause account health penalties.
-4. SPF Claims Recovery: Immediate filing of Seller Protection Fund (SPF) claims with photographic and video evidence for customer returns that are swapped, empty, or damaged.`,
+4. SPF Claims Recovery: Immediate filing of Seller Protection Fund (SPF) claims with photographic and video evidence for customer returns that are swapped, empty, or damaged.`
   },
 
   // ── Q8: TRADEMARK & BRAND REGISTRY FOR MANUFACTURERS ──
@@ -101,7 +97,7 @@ A2Z Aaradhya provides complete brand launch assistance:
 • Trademark Application Filing: Assisting you with TM application filing (under Class 25 for clothing/textiles or relevant classes) to obtain an immediate TM filing number.
 • Brand Registry & Gating: Using TM status to enroll in Amazon Brand Registry, Flipkart Brand Authorization, and Myntra Brand Gating.
 • Barcode (GTIN) Exemption: Securing GTIN/UPC barcode exemptions so you do not need to purchase expensive GS1 barcodes.
-This enables you to sell directly under your own private label with full pricing autonomy and higher profit margins.`,
+This enables you to sell directly under your own private label with full pricing autonomy and higher profit margins.`
   },
 
   // ── Q9: PAYMENTS & FEE RECONCILIATION ──
@@ -112,7 +108,7 @@ This enables you to sell directly under your own private label with full pricing
 However, calculation discrepancies and weight overcharges are common. A2Z Aaradhya safeguards your revenue by:
 • Automated Settlement Audits: Auditing every settlement sheet against agreed contractual commission rates and actual package dimensions.
 • Weight Discrepancy Disputes: Challenging inaccurate courier volumetric weight slabs charged by marketplace logistics.
-• Claim Recovery: Raising formal dispute tickets to recover over-deducted commissions, lost in-transit inventory reimbursements, and incorrect return penalties.`,
+• Claim Recovery: Raising formal dispute tickets to recover over-deducted commissions, lost in-transit inventory reimbursements, and incorrect return penalties.`
   },
 
   // ── Q10: 7 BRANCHES & IN-PERSON SUPPORT ──
@@ -125,7 +121,7 @@ However, calculation discrepancies and weight overcharges are common. A2Z Aaradh
 • Rajkot Regional Branch: 150ft Ring Road (N-1307 Twin Star, near Nana Mava Circle)
 • Delhi Regional Branch: Chandni Chowk (serving North India textile, apparel, and wholesale hubs)
 
-Sellers, manufacturers, and brand owners are welcome to visit any branch during business hours (Mon–Sat, 9:30 AM – 7:00 PM) for face-to-face account reviews, or call our direct helpline at +91 97378 91687.`,
+Sellers, manufacturers, and brand owners are welcome to visit any branch during business hours (Mon–Sat, 9:30 AM – 7:00 PM) for face-to-face account reviews, or call our direct helpline at +91 97378 91687.`
   },
 ];
 

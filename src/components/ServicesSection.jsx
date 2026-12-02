@@ -1,8 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { 
-  ShoppingBag, 
-  ShoppingCart, 
-  TrendingUp, 
   UserPlus, 
   ShieldAlert, 
   CheckCircle2, 
@@ -10,7 +7,6 @@ import {
   Share2,
   Globe,
   Store,
-  Layers,
   Sparkles,
   ChevronDown
 } from 'lucide-react';
@@ -356,11 +352,17 @@ export default function ServicesSection({ onOpenModal }) {
         <div className="pt-1 sm:pt-2">
           <button
             onClick={() => {
-              if (key === 'webdev') onOpenModal('webdev');
-              else if (key === 'social') onOpenModal('social');
-              else if (key === 'brandstore') onOpenModal('brandstore');
-              else if (key === 'registration') onOpenModal('3months');
-              else onOpenModal('service');
+              const modalMap = {
+                amazon: 'amazon-account-management',
+                myntra: 'myntra-account-management',
+                flipkart: 'flipkart-account-management',
+                meesho: 'meesho-account-management',
+                social: 'social-media-management',
+                webdev: 'website-development',
+                brandstore: 'amazon-brand-store',
+                registration: '3months'
+              };
+              onOpenModal(modalMap[key] || 'service');
             }}
             className="w-full sm:w-auto px-5 sm:px-7 py-3 sm:py-3.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl sm:rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-base cursor-pointer"
           >

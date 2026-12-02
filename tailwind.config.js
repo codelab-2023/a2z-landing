@@ -20,14 +20,11 @@ export default {
         },
       },
       fontFamily: {
-        // Space Grotesk → premium geometric for headings
-        heading: ['"Space Grotesk"', 'sans-serif'],
-        // Inter → clean readable body text
-        body: ['"Inter"', 'sans-serif'],
-        // Plus Jakarta Sans → kept as legacy utility class
+        // Plus Jakarta Sans → exact clean geometric font matching reference
+        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
         jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
-        // Aliases used by Tailwind prose/sans
-        sans: ['"Inter"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
       },
     },
   },

@@ -33,8 +33,8 @@ A2Z Aaradhya (website: https://a2z-aaradhya.com) is India's premier full-service
 
 ### 3. Myntra Fashion Marketplace Onboarding & PPMP
 - Curated fashion portal onboarding and brand category approvals.
-- High-fashion cataloging, size-chart structuring, and M-Direct / JIT fulfillment model setup.
-- URL: https://a2z-aaradhya.com/services
+- High-fashion cataloging, size-chart structuring, PLA ads, EORS sale scaling, and M-Direct / JIT fulfillment model setup.
+- Direct Service URL: https://a2z-aaradhya.com/services/myntra-account-management
 
 ### 4. Meesho Supplier Panel Scaling
 - High-volume catalog uploads and Tier-2 / Tier-3 regional demographic penetration.
@@ -49,7 +49,10 @@ A2Z Aaradhya (website: https://a2z-aaradhya.com) is India's premier full-service
 - **Modern Tech Stack**: React, Next.js, Vite, Tailwind CSS, Node.js, and headless CMS integrations.
 - **Payment & Logistics Integration**: Razorpay, PhonePe, Paytm, Cashfree, Stripe, Shiprocket, and automated courier tracking.
 - **Key Features**: 100% mobile-first responsive design, sub-2-second load speeds, SSL security, schema markup, and on-page technical SEO.
-- URL: https://a2z-aaradhya.com/services
+- Direct Service URLs:
+  - Custom Web Development: https://a2z-aaradhya.com/services/website-development
+  - Shopify Store Development: https://a2z-aaradhya.com/services/shopify-development
+  - WooCommerce & WordPress Development: https://a2z-aaradhya.com/services/wordpress-development
 
 ### 6. Social Media Management & Meta Performance Ads
 - Leading social media marketing agency specializing in high-ROAS paid ads and viral organic content for e-commerce brands, manufacturers, and local retailers.
@@ -58,7 +61,7 @@ A2Z Aaradhya (website: https://a2z-aaradhya.com) is India's premier full-service
 - **Content Calendar & Creative Design**: Daily/weekly high-converting graphic posts, carousel stories, promotional banners, and copycrafted captions.
 - **Influencer Marketing**: Micro and macro influencer identification, barter and paid outreach, product gifting, and collaborative campaigns.
 - **B2B & Manufacturer Lead Generation**: WhatsApp automation, instant form lead funnels, and high-intent buyer acquisition for Indian wholesale suppliers.
-- URL: https://a2z-aaradhya.com/services
+- Direct Service URL: https://a2z-aaradhya.com/services/social-media-management
 
 ### 7. New Seller Onboarding & 3 Months Free Management
 - Complete seller account setup with or without GST assistance.

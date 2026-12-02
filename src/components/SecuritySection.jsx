@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Lock, FileCheck, Server, Key, UserCheck } from 'lucide-react';
+import { ShieldCheck, Lock, FileCheck, Key, UserCheck } from 'lucide-react';
 import AnimateOnScroll from './AnimateOnScroll';
 
 export default function SecuritySection() {

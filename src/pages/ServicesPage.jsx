@@ -4,12 +4,12 @@ import FreeOfferBanner from '../components/FreeOfferBanner';
 import AnimateOnScroll from '../components/AnimateOnScroll';
 import SEO from '../components/SEO';
 import { defaultFaqs } from '../components/FaqSection';
-import { ArrowRight, Laptop, Share2, Globe, Store } from 'lucide-react';
+import { ArrowRight, Share2, Globe, Store } from 'lucide-react';
 import { AmazonIcon, MyntraIcon, FlipkartIcon, MeeshoIcon } from '../components/PlatformLogos';
 
 export default function ServicesPage({ onOpenModal }) {
   return (
-    <div className="pt-16 sm:pt-28 pb-10 sm:pb-20 space-y-10 sm:space-y-16">
+    <div>
       <SEO
         title="E-Commerce Services, Website Development & Social Media Marketing | A2Z Aaradhya"
         description="India's premier agency for Amazon, Flipkart, Myntra & Meesho account management, custom Shopify & WooCommerce website development, and high-ROAS Meta ads & social media marketing with 7 branches across India."
@@ -24,7 +24,7 @@ export default function ServicesPage({ onOpenModal }) {
 
       
       {/* Header Section for On-Page SEO */}
-      <section className="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200 py-16">
+      <section className="bg-gradient-to-b from-slate-50 to-white dark:from-[#0B1322] dark:to-[#070D18] border-b border-slate-200 dark:border-slate-800 pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <AnimateOnScroll animation="fade-down" className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#166B82]/10 border border-[#166B82]/20 text-[#166B82] text-xs font-extrabold uppercase tracking-wider">
             <span>Marketplace Services</span>

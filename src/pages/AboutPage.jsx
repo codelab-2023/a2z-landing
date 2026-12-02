@@ -8,7 +8,7 @@ import { Users, Award, ShieldCheck } from 'lucide-react';
 
 export default function AboutPage({ onOpenModal }) {
   return (
-    <div className="pt-16 sm:pt-28 pb-10 sm:pb-20 space-y-10 sm:space-y-16">
+    <div>
       <SEO
         title="About A2Z Aaradhya | India's Best E-Commerce Service Provider Company"
         description="Learn about A2Z Aaradhya: ISO-certified and Official Amazon Unnati Gold Partner. 70+ specialists and 7 branches helping 20,000+ GST registered sellers and new brands scale on Amazon, Flipkart, Myntra &amp; Meesho."
@@ -19,7 +19,7 @@ export default function AboutPage({ onOpenModal }) {
           { name: 'About Us', path: '/about' },
         ]}
       />
-      <section className="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200 py-16">
+      <section className="bg-gradient-to-b from-slate-50 to-white dark:from-[#0B1322] dark:to-[#070D18] border-b border-slate-200 dark:border-slate-800 pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <AnimateOnScroll animation="fade-down" className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#166B82]/10 border border-[#166B82]/20 text-[#166B82] text-xs font-extrabold uppercase tracking-wider">
             <span>Corporate Company Profile</span>

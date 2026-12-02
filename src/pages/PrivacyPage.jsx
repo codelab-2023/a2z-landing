@@ -1,11 +1,10 @@
 import React from 'react';
 import { ShieldCheck, Lock, FileText, Key, CheckCircle2, Phone, Mail } from 'lucide-react';
-import AnimateOnScroll from '../components/AnimateOnScroll';
 import SEO from '../components/SEO';
 
 export default function PrivacyPage() {
   return (
-    <div className="pt-16 sm:pt-28 pb-10 sm:pb-20 space-y-8 sm:space-y-12">
+    <div className="pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-20 space-y-8 sm:space-y-12">
       <SEO
         title="Privacy Policy, Security & NDA Compliance | A2Z Aaradhya"
         description="Review A2Z Aaradhya's ISO 27001 and DPDP-compliant privacy policy, seller credential protection protocols, and NDA terms."

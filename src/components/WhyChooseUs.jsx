@@ -8,7 +8,6 @@ import {
   Package, 
   LineChart, 
   FileSpreadsheet,
-  CheckCircle2,
   Building,
   ShieldCheck
 } from 'lucide-react';

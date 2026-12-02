@@ -11,10 +11,10 @@ import BrandLogoSlider from '../components/BrandLogoSlider';
 import { defaultFaqs } from '../components/FaqSection';
 import EcommerceDashboardImg from '../images/dashboard/ecommerce-growth-dashboard.webp';
 import {
-  ArrowRight, Building2, Layers, ChevronRight, Share2, Globe, Store, UserPlus, ShieldAlert
+  ArrowRight, Layers, ChevronRight, Share2, Globe, Store, UserPlus, ShieldAlert
 } from 'lucide-react';
 import {
-  AmazonLogo, FlipkartLogo, MeeshoLogo, MyntraLogo,
+  AmazonLogo, FlipkartLogo, MeeshoLogo, MyntraLogo
 } from '../components/PlatformLogos';
 
 export default function HomePage({ onOpenModal }) {
@@ -27,7 +27,7 @@ export default function HomePage({ onOpenModal }) {
       label: 'Amazon Account Management',
       desc: 'Full-funnel Amazon growth: Sponsored Ads ROAS optimization, FBA inventory forecasting, A+ Content & Buy Box defense.',
       tags: ['Sponsored Ads', 'Buy Box Mastery', 'FBA Logistics'],
-      href: '/services',
+      href: '/services/amazon-account-management'
     },
     {
       orderNum: '02',
@@ -37,7 +37,7 @@ export default function HomePage({ onOpenModal }) {
       label: 'Myntra Account Management',
       desc: 'Exclusive fashion onboarding, catalog curation, tier 1 sale participation (EORS), lookbook styling & sponsored visibility.',
       tags: ['Brand Onboarding', 'EORS Campaign', 'Fashion Catalog'],
-      href: '/services',
+      href: '/services/myntra-account-management'
     },
     {
       orderNum: '03',
@@ -48,7 +48,7 @@ export default function HomePage({ onOpenModal }) {
       label: 'Flipkart Account Management',
       desc: 'PLA advertising strategy, Smart Fulfillment compliance, Big Billion Days preparation & seller tier acceleration to Gold.',
       tags: ['PLA Campaigns', 'Smart Fulfillment', 'Tier Growth'],
-      href: '/services',
+      href: '/services/flipkart-account-management'
     },
     {
       orderNum: '04',
@@ -58,7 +58,7 @@ export default function HomePage({ onOpenModal }) {
       label: 'Meesho Account Management',
       desc: 'High-volume tier 2/3/4 penetration, zero-commission price engineering, automated cataloging & return rate mitigation.',
       tags: ['Bulk Cataloging', '0% Commission', 'Return Defense'],
-      href: '/services',
+      href: '/services/meesho-account-management'
     },
     {
       orderNum: '05',
@@ -69,7 +69,7 @@ export default function HomePage({ onOpenModal }) {
       desc: 'High-converting viral Instagram reels, Facebook & WhatsApp funnel ads, D2C customer acquisition & creator collaborations.',
       iconColor: 'text-purple-600 dark:text-purple-400',
       tags: ['Meta Ads Funnels', 'Viral Reels', 'Influencer Collabs'],
-      href: '/services',
+      href: '/services/social-media-management'
     },
     {
       orderNum: '06',
@@ -80,7 +80,7 @@ export default function HomePage({ onOpenModal }) {
       desc: 'High-speed custom web & e-commerce development with integrated Indian payment gateways, courier tracking & 95+ mobile speed.',
       iconColor: 'text-[#166B82] dark:text-cyan-400',
       tags: ['Custom Web', 'Razorpay & Shiprocket', 'Speed 95+'],
-      href: '/services',
+      href: '/services/website-development'
     },
     {
       orderNum: '07',
@@ -91,7 +91,7 @@ export default function HomePage({ onOpenModal }) {
       desc: 'Multi-page immersive storefronts, premium lifestyle visual storyboards, comparison charts & high-converting brand collateral.',
       iconColor: 'text-amber-600 dark:text-amber-400',
       tags: ['Multi-Page Store', 'Premium A+ EBC', 'Lifestyle 3D'],
-      href: '/services',
+      href: '/services/amazon-brand-store'
     },
     {
       orderNum: '08',
@@ -102,7 +102,7 @@ export default function HomePage({ onOpenModal }) {
       desc: 'Fast-track GST marketplace launch, brand registry approval, category ungating, barcode GTIN exemption + 3 months full management.',
       iconColor: 'text-emerald-600 dark:text-emerald-400',
       tags: ['Fast GST Launch', 'Category Ungating', '3 Months Free'],
-      href: '/services',
+      href: '/services/new-seller-setup'
     },
     {
       orderNum: '09',
@@ -113,7 +113,7 @@ export default function HomePage({ onOpenModal }) {
       desc: 'Expert Plan of Action (PoA) drafting, Section 3 suspension appeal, policy strike defense & full marketplace account recovery.',
       iconColor: 'text-rose-600 dark:text-rose-400',
       tags: ['PoA Action Plan', 'Section 3 Defense', '100% Legal'],
-      href: '/services',
+      href: '/services/account-reinstatement'
     },
   ];
 

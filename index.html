@@ -23,19 +23,19 @@
     })();
   </script>
 
-  <!-- Instant Dark Mode Init (Defaults to dark mode on startup with zero white flash) -->
+  <!-- Instant Light Mode Init (Always starts in clean Light Mode on startup) -->
   <script>
     (function () {
       try {
-        var d = localStorage.getItem('a2z-dark');
-        if (d !== 'false') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
+        document.documentElement.classList.remove('dark');
       } catch (e) {}
     })();
   </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Exact Modern Arvian Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K4Y0N86KZ4"></script>
@@ -193,7 +193,8 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Myntra Account Management & Fashion Onboarding",
-                "description": "Category onboarding, curated fashion cataloging, and M-Direct fulfillment setup."
+                "url": "https://a2z-aaradhya.com/services/myntra-account-management",
+                "description": "Myntra brand category onboarding, high-fashion cataloging, PLA ads, EORS sale scaling, and PPMP / M-Direct fulfillment setup."
               }
             },
             {
@@ -216,16 +217,36 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Social Media Management & Performance Marketing",
-                "description": "Viral Instagram reels, Meta and Facebook ad funnels, and brand scaling."
+                "name": "Social Media Management, Viral Reels & Meta Ads Agency",
+                "url": "https://a2z-aaradhya.com/services/social-media-management",
+                "description": "Instagram & Facebook page growth, viral reels production, Meta Ads (ROAS & lead generation), and influencer marketing in India."
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Website Development & E-Commerce Engineering",
-                "description": "Custom Shopify, WooCommerce, and high-speed web application development."
+                "name": "Custom Website Development & Web Apps",
+                "url": "https://a2z-aaradhya.com/services/website-development",
+                "description": "Custom React, Next.js, corporate websites, booking portals, and SEO-first e-commerce web applications."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Shopify Store Development & D2C E-Commerce",
+                "url": "https://a2z-aaradhya.com/services/shopify-development",
+                "description": "Custom Shopify Liquid themes, 1-page UPI checkout, Shiprocket shipping automation, and Meta Pixel conversion tracking."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "WooCommerce & WordPress Development",
+                "url": "https://a2z-aaradhya.com/services/wordpress-development",
+                "description": "High-speed WordPress business websites and zero-commission WooCommerce online stores with GST invoicing and Razorpay UPI."
               }
             },
             {
@@ -310,6 +331,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, A2Z Aaradhya provides 3 Months of Free Management for newly registered sellers on Amazon, Flipkart, and Meesho to help them establish steady order flow, keyword ranking, and sales volume before charging service fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which is the best website development and Shopify development company in Surat and India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A2Z Aaradhya is a top-rated website development and Shopify store development company in Surat, Gujarat serving brands across India. They build custom Shopify D2C stores, WooCommerce websites, and React web apps with 1-page UPI checkout, Shiprocket integration, Core Web Vitals optimization, and technical SEO."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which is the best social media marketing and Meta Ads agency in Surat and India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A2Z Aaradhya is a leading social media management and Meta Ads performance agency in Surat and India, offering viral Instagram Reels production, monthly content calendars, influencer marketing, and high-ROAS Facebook & Instagram lead generation campaigns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who provides Myntra seller onboarding and fashion brand management in India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A2Z Aaradhya provides end-to-end Myntra seller onboarding, brand trademark & category approvals, fashion catalog QC, PPMP / M-Direct setup, Myntra PLA Ads, and End of Reason Sale (EORS) growth management."
             }
           }
         ]

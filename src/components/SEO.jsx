@@ -637,8 +637,14 @@ export default function SEO({
       },
     ];
 
-    const effectiveFaqs = faqs && faqs.length > 0
-      ? [...faqs, ...coreEntityFaqs.filter(cf => !faqs.some(f => f.question.toLowerCase() === cf.question.toLowerCase()))]
+    // Safe normalization of FAQs to prevent runtime crashes if q/a format is passed
+    const normalizedFaqs = (faqs || []).map((f) => ({
+      question: f.question || f.q || '',
+      answer: f.answer || f.a || '',
+    })).filter((f) => f.question && f.answer);
+
+    const effectiveFaqs = normalizedFaqs.length > 0
+      ? [...normalizedFaqs, ...coreEntityFaqs.filter((cf) => !normalizedFaqs.some((f) => (f.question || '').toLowerCase() === cf.question.toLowerCase()))]
       : coreEntityFaqs;
 
     schemaGraph.push({

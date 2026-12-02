@@ -103,15 +103,15 @@ export default function Footer({ onOpenModal }) {
           <div className="space-y-3">
             <h4 className="text-sm font-extrabold text-white uppercase tracking-wider">Services</h4>
             <ul className="space-y-2">
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">1. Amazon Account Management</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">2. Myntra Account Management</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">3. Flipkart Account Management</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">4. Meesho Account Management</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">5. Social Media Management</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">6. Website Development</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">7. Amazon Brand Store</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">8. New Seller Setup</Link></li>
-              <li><Link to="/services" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">9. Account Reinstatement</Link></li>
+              <li><Link to="/services/amazon-account-management" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">1. Amazon Account Management</Link></li>
+              <li><Link to="/services/myntra-account-management" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">2. Myntra Account Management</Link></li>
+              <li><Link to="/services/flipkart-account-management" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">3. Flipkart Account Management</Link></li>
+              <li><Link to="/services/meesho-account-management" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">4. Meesho Account Management</Link></li>
+              <li><Link to="/services/social-media-management" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">5. Social Media Management</Link></li>
+              <li><Link to="/services/website-development" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">6. Website Development</Link></li>
+              <li><Link to="/services/amazon-brand-store" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">7. Amazon Brand Store</Link></li>
+              <li><Link to="/services/new-seller-setup" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">8. New Seller Setup</Link></li>
+              <li><Link to="/services/account-reinstatement" className="hover:text-[#9ED6CD] transition-colors text-xs font-semibold">9. Account Reinstatement</Link></li>
             </ul>
           </div>
 
