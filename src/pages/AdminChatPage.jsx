@@ -16,8 +16,10 @@ import SEO from '../components/SEO';
 
 const API_BASE =
   import.meta.env.VITE_CHAT_API_URL ||
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:5050'
+  (window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1' ||
+  /^192\.168\.|^10\./.test(window.location.hostname)
+    ? `http://${window.location.hostname}:5050`
     : '/chat-api');
 
 export default function AdminChatPage() {

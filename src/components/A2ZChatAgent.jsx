@@ -24,8 +24,10 @@ function renderMessageText(text, navigate) {
 
 const API_BASE =
   import.meta.env.VITE_CHAT_API_URL ||
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:5050'
+  (window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1' ||
+  /^192\.168\.|^10\./.test(window.location.hostname)
+    ? `http://${window.location.hostname}:5050`
     : '/chat-api');
 
 const QUICK_PROMPTS = [
@@ -37,7 +39,7 @@ const QUICK_PROMPTS = [
 
 function getLocalFallbackReply(text) {
   const q = text.toLowerCase();
-  const hinglish = /\b(mujhe|muj|mujh|baat|karo|kya|kaise|hai|hain|chahiye|chiye|batao|bhai|aap|tum|hum|kitna|kaha|kyu|nahi|haan|hanji|haanji|karna|banwana|banana)\b/i.test(q);
+  const hinglish = /\b(mujhe|muj|mujh|baat|karo|kya|kaise|kese|kesa|hai|hain|chahiye|chiye|batao|bta|btaiye|bhai|aap|tum|hum|kitna|kaha|kyu|nahi|haan|hanji|haanji|karna|banwana|banana|thik|theek|badiya|bolo|sunao)\b/i.test(q);
   if (q.includes('website') || q.includes('shopify') || q.includes('wordpress') || q.includes('web')) {
     return hinglish
       ? "Haanji bilkul! A2Z Aaradhya me humari web team Shopify D2C stores, WooCommerce sites aur custom React websites banati hai. Aapko kis type ki website banwani hai?"

@@ -110,7 +110,7 @@ COMPLETE A2Z AARADHYA WEBSITE KNOWLEDGE:
 - Keep replies concise (2-4 sentences), friendly, and always point to the relevant A2Z Aaradhya page URL when sharing service details.`;
 
 function isHinglishText(text) {
-  return /\b(mujhe|muj|mujh|baat|karo|kya|kaise|hai|hain|chahiye|chiye|batao|bhai|aap|tum|hum|kitna|kaha|kyu|nahi|haan|hanji|haanji|karna|banwana|banana)\b/i.test(text);
+  return /\b(mujhe|muj|mujh|baat|karo|kya|kaise|kese|kesa|hai|hain|chahiye|chiye|batao|bta|btaiye|bhai|aap|tum|hum|kitna|kaha|kyu|nahi|haan|hanji|haanji|karna|banwana|banana|thik|theek|badiya|bolo|sunao)\b/i.test(text);
 }
 
 function getFallbackEmployeeReply(text) {
