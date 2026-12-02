@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingCTA from './components/FloatingCTA';
 import AuditFormModal from './components/AuditFormModal';
+import A2ZChatAgent from './components/A2ZChatAgent';
 import { ThemeProvider } from './contexts/ThemeContext';
 import ThemeOverlay from './components/ThemeOverlay';
 
@@ -23,6 +24,7 @@ const CareersPage = lazy(() => import('./pages/CareersPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
+const AdminChatPage = lazy(() => import('./pages/AdminChatPage'));
 
 // 9 Dedicated Individual Service Pages (Code-split for instant FCP)
 const AmazonServicePage = lazy(() => import('./pages/services/AmazonServicePage'));
@@ -120,6 +122,7 @@ export default function App() {
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/faq" element={<FaqPage onOpenModal={handleOpenModal} />} />
               <Route path="/faqs" element={<Navigate to="/faq" replace />} />
+              <Route path="/admin" element={<AdminChatPage />} />
 
               {/* 404 Catch-All & Legacy redirect */}
               <Route path="/cgi-bin" element={<Navigate to="/" replace />} />
@@ -141,6 +144,9 @@ export default function App() {
 
         {/* Floating Helpline Buttons */}
         <FloatingCTA onOpenModal={handleOpenModal} />
+
+        {/* AI Employee Chat Agent */}
+        <A2ZChatAgent />
       </div>
     </Router>
     </ThemeProvider>

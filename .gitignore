@@ -16,6 +16,8 @@ pnpm-debug.log*
 
 # Environment & Local files
 .env
+chat-server/.env
+chat-server/data/
 .env.local
 .env.development.local
 .env.test.local
