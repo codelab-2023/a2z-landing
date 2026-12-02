@@ -9,11 +9,27 @@ export default defineConfig({
     port: 3000,
     open: false,
     historyApiFallback: true,
+    proxy: {
+      '/chat-api': {
+        target: 'http://127.0.0.1:5050',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/chat-api/, ''),
+      },
+    },
     // Add security headers in dev mode
     headers: {
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
+    },
+  },
+  preview: {
+    proxy: {
+      '/chat-api': {
+        target: 'http://127.0.0.1:5050',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/chat-api/, ''),
+      },
     },
   },
 
