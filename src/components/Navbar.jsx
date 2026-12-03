@@ -371,11 +371,11 @@ export default function Navbar({ onOpenModal }) {
 
                     <div className="flex items-center gap-3">
                       <a
-                        href="tel:+919979953282"
+                        href="tel:+919737891687"
                         className="font-semibold text-slate-600 dark:text-slate-300 hover:text-[#166B82] dark:hover:text-cyan-400 flex items-center gap-1.5"
                       >
                         <PhoneCall className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>Talk to Expert: <strong>+91 99799 53282</strong></span>
+                        <span>Talk to Expert: <strong>+91 97378 91687</strong></span>
                       </a>
                       <button
                         type="button"
