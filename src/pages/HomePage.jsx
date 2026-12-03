@@ -120,9 +120,9 @@ export default function HomePage({ onOpenModal }) {
   return (
     <div className="space-y-0">
       <SEO
-        title="A2Z Aaradhya | Best E-Commerce Service Provider Company in India | Amazon & Flipkart Growth"
-        description="A2Z Aaradhya is India's best e-commerce service provider company and Amazon Unnati Gold Partner. 20,000+ seller accounts scaled across Amazon, Flipkart, Myntra & Meesho, Shopify web development & Meta ads across 7 branches in India."
-        keywords="best ecommerce service provider company, best ecommerce service provider in india, top ecommerce management agency, amazon seller central account management, amazon ppc ads optimization agency, flipkart seller growth agency, meesho high volume cataloging, myntra fashion brand onboarding, custom shopify store development india, meta ads agency for ecommerce, amazon a+ content brand store design, sell on amazon with gst, 3 months free amazon management, ecommerce agency surat ahmedabad rajkot delhi, A2Z Aaradhya"
+        title="A2Z Aaradhya | Website Development, Social Media Marketing & E-Commerce Agency"
+        description="A2Z Aaradhya is India's leading Website Development, Social Media Marketing & E-Commerce Management agency. Custom Shopify, WordPress & React websites, Meta Ads & viral Reels, plus Amazon, Flipkart, Myntra & Meesho growth across 7 branches in India."
+        keywords="website development company in surat, best web development agency gujarat, ecommerce website development india, shopify store developer india, wordpress woocommerce developer, custom react website development, business website design surat, d2c store development, social media marketing agency surat, best digital marketing agency surat, instagram reels marketing agency, meta ads agency india, facebook ads lead generation, performance marketing agency gujarat, influencer marketing india, digital marketing agency surat ahmedabad rajkot vadodara mumbai delhi, best ecommerce service provider company, amazon seller central management, flipkart seller growth, meesho cataloging, myntra fashion onboarding, A2Z Aaradhya"
         canonicalPath="/"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -157,10 +157,10 @@ export default function HomePage({ onOpenModal }) {
                 About Company
               </div>
               <h2 className="text-3xl font-extrabold leading-tight text-[#0B3B48] sm:text-4xl">
-                We Provide Account Management Services
+                Website Development, Social Media &amp; Marketplace Growth
               </h2>
               <p className="text-base leading-7 text-slate-600 font-medium">
-                We provide professional account management services for <span className="font-bold text-[#166B82]">Amazon, Myntra, Flipkart, Meesho</span> and more.
+                We build high-converting <span className="font-bold text-[#166B82]">Shopify, WordPress &amp; custom React websites</span>, run ROI-focused <span className="font-bold text-[#166B82]">Social Media &amp; Meta Ads</span> campaigns, and manage seller accounts across <span className="font-bold text-[#166B82]">Amazon, Myntra, Flipkart &amp; Meesho</span>.
               </p>
               <p className="text-base leading-7 text-slate-600 font-medium">
                 Our transparent approach and quality service have earned the trust of our customers, many of whom recommend us to others.
