@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import pg from 'pg';
+
+const { Pool } = pg;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
@@ -18,9 +21,37 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const MAX_ADMIN_ATTEMPTS = 10;
 const LOCK_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const MAX_RETENTION_DAYS = Number(process.env.MAX_RETENTION_DAYS || 45);
-const MAX_SESSIONS = Number(process.env.MAX_SESSIONS || 1500);
-const MAX_STORAGE_BYTES = Number(process.env.MAX_STORAGE_MB || 20) * 1024 * 1024;
+const MAX_RETENTION_DAYS = Number(process.env.MAX_RETENTION_DAYS || 0);
+const MAX_SESSIONS = Number(process.env.MAX_SESSIONS || 5000);
+const MAX_STORAGE_BYTES = Number(process.env.MAX_STORAGE_MB || 200) * 1024 * 1024;
+const DATABASE_URL = (process.env.DATABASE_URL || '').trim();
+
+const pool = DATABASE_URL
+  ? new Pool({
+      connectionString: DATABASE_URL,
+      ssl: /localhost|127\.0\.0\.1/.test(DATABASE_URL) ? false : { rejectUnauthorized: false },
+    })
+  : null;
+
+async function initDb() {
+  if (!pool) return;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS a2z_chat_sessions (
+      id TEXT PRIMARY KEY,
+      created_at TIMESTAMPTZ NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL,
+      page TEXT NOT NULL DEFAULT '/',
+      lead JSONB NOT NULL DEFAULT '{}'::jsonb,
+      messages JSONB NOT NULL DEFAULT '[]'::jsonb
+    );
+  `);
+}
+
+if (pool) {
+  initDb().catch((err) => {
+    console.error('Postgres init failed:', err.message);
+  });
+}
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(DATA_FILE)) fs.writeFileSync(DATA_FILE, JSON.stringify({ sessions: [] }), 'utf8');
@@ -40,8 +71,11 @@ function readStore() {
 }
 
 function pruneAndWriteStore(store) {
-  const cutoff = Date.now() - MAX_RETENTION_DAYS * 24 * 60 * 60 * 1000;
-  let sessions = store.sessions.filter((s) => new Date(s.updatedAt).getTime() >= cutoff);
+  let sessions = store.sessions;
+  if (MAX_RETENTION_DAYS > 0) {
+    const cutoff = Date.now() - MAX_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+    sessions = sessions.filter((s) => new Date(s.updatedAt).getTime() >= cutoff);
+  }
 
   // Sort newest first
   sessions.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
@@ -191,6 +225,41 @@ function writeAdminLock(lockState) {
   fs.writeFileSync(LOCK_FILE, JSON.stringify(lockState), 'utf8');
 }
 
+const ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+
+function getTokenSecret() {
+  return crypto
+    .createHash('sha256')
+    .update(`${ADMIN_PASSWORD}:${GEMINI_API_KEY}:a2z-admin-token-v1`)
+    .digest();
+}
+
+function createAdminToken() {
+  const exp = Date.now() + ADMIN_TOKEN_TTL_MS;
+  const nonce = crypto.randomBytes(12).toString('hex');
+  const payload = Buffer.from(JSON.stringify({ exp, nonce })).toString('base64url');
+  const sig = crypto.createHmac('sha256', getTokenSecret()).update(payload).digest('base64url');
+  return { token: `${payload}.${sig}`, expiresAt: exp };
+}
+
+function verifyAdminToken(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return { valid: false, expired: false };
+  const [payload, sig] = token.split('.');
+  if (!payload || !sig) return { valid: false, expired: false };
+  const expectedSig = crypto.createHmac('sha256', getTokenSecret()).update(payload).digest('base64url');
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expectedSig);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return { valid: false, expired: false };
+  try {
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (typeof decoded.exp !== 'number') return { valid: false, expired: false };
+    if (Date.now() >= decoded.exp) return { valid: false, expired: true };
+    return { valid: true, expired: false };
+  } catch {
+    return { valid: false, expired: false };
+  }
+}
+
 function verifyAdmin(req, res, next) {
   if (!ADMIN_PASSWORD) {
     return res.status(503).json({ error: 'Admin password is not configured on server.' });
@@ -209,6 +278,21 @@ function verifyAdmin(req, res, next) {
   // Auto-reset expired lock after 24 hours
   if (lock.lockedUntil && now >= lock.lockedUntil) {
     writeAdminLock({ failedAttempts: 0, lockedUntil: 0 });
+  }
+
+  const authHeader = String(req.headers.authorization || '');
+  if (authHeader.startsWith('Bearer ')) {
+    const bearerToken = authHeader.slice(7).trim();
+    const check = verifyAdminToken(bearerToken);
+    if (check.valid) {
+      if (lock.failedAttempts > 0 || lock.lockedUntil > 0) {
+        writeAdminLock({ failedAttempts: 0, lockedUntil: 0 });
+      }
+      return next();
+    }
+    if (check.expired) {
+      return res.status(401).json({ error: 'Session expired. Please log in again.' });
+    }
   }
 
   const supplied = String(req.headers['x-admin-password'] || '');
@@ -256,7 +340,7 @@ app.use(express.json({ limit: '32kb' }));
 
 const chatLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 40,
+  max: 120,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many messages. Please wait a few minutes.' },
@@ -283,9 +367,86 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
 
   if (!text) return res.status(400).json({ error: 'Message is required.' });
 
+  const now = new Date().toISOString();
+
+  if (pool) {
+    try {
+      await initDb();
+      const existing = await pool.query(
+        'SELECT id, created_at, updated_at, page, lead, messages FROM a2z_chat_sessions WHERE id = $1',
+        [sessionId]
+      );
+      let session;
+      if (existing.rows.length === 0) {
+        session = {
+          id: sessionId,
+          createdAt: now,
+          updatedAt: now,
+          page: pageUrl,
+          lead: {
+            name: sanitize(lead.name || '', 80),
+            phone: sanitize(lead.phone || '', 20),
+            city: sanitize(lead.city || '', 60),
+            service: sanitize(lead.service || '', 80),
+          },
+          messages: [],
+        };
+      } else {
+        const row = existing.rows[0];
+        session = {
+          id: row.id,
+          createdAt: new Date(row.created_at).toISOString(),
+          updatedAt: now,
+          page: row.page || pageUrl,
+          lead: row.lead || {},
+          messages: Array.isArray(row.messages) ? row.messages : [],
+        };
+        if (lead.name) session.lead.name = sanitize(lead.name, 80);
+        if (lead.phone) session.lead.phone = sanitize(lead.phone, 20);
+        if (lead.city) session.lead.city = sanitize(lead.city, 60);
+        if (lead.service) session.lead.service = sanitize(lead.service, 80);
+      }
+
+      const phoneMatch = text.match(/(?:\+91[\s-]?)?[6-9]\d{9}\b/);
+      if (phoneMatch && !session.lead.phone) {
+        session.lead.phone = phoneMatch[0];
+      }
+
+      const reply = await generateEmployeeReply(session.messages, text);
+      session.messages.push(
+        { id: crypto.randomUUID(), sender: 'visitor', text, timestamp: now },
+        { id: crypto.randomUUID(), sender: 'agent', text: reply, timestamp: new Date().toISOString() }
+      );
+      if (session.messages.length > 60) {
+        session.messages = session.messages.slice(-60);
+      }
+
+      await pool.query(
+        `INSERT INTO a2z_chat_sessions (id, created_at, updated_at, page, lead, messages)
+         VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb)
+         ON CONFLICT (id) DO UPDATE SET
+           updated_at = EXCLUDED.updated_at,
+           page = EXCLUDED.page,
+           lead = EXCLUDED.lead,
+           messages = EXCLUDED.messages`,
+        [
+          session.id,
+          session.createdAt,
+          session.updatedAt,
+          session.page,
+          JSON.stringify(session.lead),
+          JSON.stringify(session.messages),
+        ]
+      );
+      return res.json({ sessionId, reply });
+    } catch (err) {
+      console.error('Postgres chat error:', err.message);
+      return res.status(500).json({ error: 'Database error while saving chat.' });
+    }
+  }
+
   const store = readStore();
   let session = store.sessions.find((s) => s.id === sessionId);
-  const now = new Date().toISOString();
 
   if (!session) {
     session = {
@@ -333,7 +494,43 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
 });
 
 // Admin endpoints
-app.get('/api/admin/chats', adminLimiter, verifyAdmin, (req, res) => {
+app.post('/api/admin/login', adminLimiter, verifyAdmin, (req, res) => {
+  res.json(createAdminToken());
+});
+
+app.get('/api/admin/chats', adminLimiter, verifyAdmin, async (req, res) => {
+  if (pool) {
+    try {
+      await initDb();
+      const result = await pool.query(
+        'SELECT id, created_at, updated_at, page, lead, messages FROM a2z_chat_sessions ORDER BY updated_at DESC'
+      );
+      const sessions = result.rows.map((r) => ({
+        id: r.id,
+        createdAt: new Date(r.created_at).toISOString(),
+        updatedAt: new Date(r.updated_at).toISOString(),
+        page: r.page || '/',
+        lead: r.lead || {},
+        messages: Array.isArray(r.messages) ? r.messages : [],
+      }));
+      const bytes = Buffer.byteLength(JSON.stringify(sessions), 'utf8');
+      return res.json({
+        sessions,
+        stats: {
+          totalSessions: sessions.length,
+          leadsCaptured: sessions.filter((s) => s.lead?.phone).length,
+          fileSizeKB: Number((bytes / 1024).toFixed(2)),
+          maxStorageMB: 1024,
+          retentionDays: MAX_RETENTION_DAYS,
+          storageMode: 'postgres',
+        },
+      });
+    } catch (err) {
+      console.error('Postgres admin fetch error:', err.message);
+      return res.status(500).json({ error: 'Database error while loading chats.' });
+    }
+  }
+
   const store = readStore();
   pruneAndWriteStore(store);
   const fresh = readStore();
@@ -347,12 +544,23 @@ app.get('/api/admin/chats', adminLimiter, verifyAdmin, (req, res) => {
       fileSizeKB: Number((fileSizeBytes / 1024).toFixed(2)),
       maxStorageMB: Number((MAX_STORAGE_BYTES / (1024 * 1024)).toFixed(1)),
       retentionDays: MAX_RETENTION_DAYS,
+      storageMode: 'local',
     },
   });
 });
 
-app.delete('/api/admin/chats/:id', adminLimiter, verifyAdmin, (req, res) => {
+app.delete('/api/admin/chats/:id', adminLimiter, verifyAdmin, async (req, res) => {
   const id = sanitize(req.params.id, 64);
+  if (pool) {
+    try {
+      await initDb();
+      await pool.query('DELETE FROM a2z_chat_sessions WHERE id = $1', [id]);
+      return res.json({ ok: true });
+    } catch (err) {
+      console.error('Postgres delete error:', err.message);
+      return res.status(500).json({ error: 'Database error while deleting chat.' });
+    }
+  }
   const store = readStore();
   store.sessions = store.sessions.filter((s) => s.id !== id);
   pruneAndWriteStore(store);

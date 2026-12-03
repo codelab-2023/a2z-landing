@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Lock,
   MessageSquare,
@@ -22,27 +22,48 @@ const API_BASE =
     ? `http://${window.location.hostname}:5050`
     : 'https://a2z-chat-api.onrender.com');
 
+const ADMIN_TOKEN_KEY = 'a2z_admin_session_token';
+
+function loadSavedAdminToken() {
+  try {
+    const raw = sessionStorage.getItem(ADMIN_TOKEN_KEY);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw);
+    if (parsed?.token && typeof parsed.expiresAt === 'number' && Date.now() < parsed.expiresAt) {
+      return parsed.token;
+    }
+    sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    return '';
+  } catch {
+    return '';
+  }
+}
+
 export default function AdminChatPage() {
   const [password, setPassword] = useState('');
+  const [token, setToken] = useState(() => loadSavedAdminToken());
   const [authed, setAuthed] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => Boolean(loadSavedAdminToken()));
   const [error, setError] = useState('');
   const [sessions, setSessions] = useState([]);
   const [stats, setStats] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
   const [search, setSearch] = useState('');
 
-  const fetchChats = async (pwd = password) => {
+  const fetchChatsWithToken = async (activeToken = token) => {
+    if (!activeToken) return;
     setLoading(true);
     setError('');
     try {
       const res = await fetch(`${API_BASE}/api/admin/chats`, {
-        headers: { 'x-admin-password': pwd },
+        headers: { Authorization: `Bearer ${activeToken}` },
       });
-      if (res.status === 401 || res.status === 423) {
+      if (res.status === 401 || res.status === 423 || res.status === 429) {
         const errData = await res.json().catch(() => ({}));
-        setError(errData.error || 'Invalid Admin Password.');
+        sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+        setToken('');
         setAuthed(false);
+        setError(errData.error || 'Session expired. Please log in again.');
         setLoading(false);
         return;
       }
@@ -55,17 +76,54 @@ export default function AdminChatPage() {
         setSelectedId(data.sessions[0].id);
       }
     } catch {
-      setError('Could not connect to Chat Server. Make sure chat-server is running on VPS.');
+      setError('Could not connect to Chat Server. Please wait 20-30 seconds if the server is waking up, then try again.');
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    fetch(`${API_BASE}/api/health`).catch(() => {});
+    const saved = loadSavedAdminToken();
+    if (saved) {
+      fetchChatsWithToken(saved);
+    }
+  }, []);
+
+  const handleLogin = async (pwd = password) => {
+    setLoading(true);
+    setError('');
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'x-admin-password': pwd },
+      });
+      if (res.status === 401 || res.status === 423 || res.status === 429) {
+        const errData = await res.json().catch(() => ({}));
+        setError(errData.error || 'Invalid Admin Password.');
+        setAuthed(false);
+        setLoading(false);
+        return;
+      }
+      if (!res.ok) throw new Error('Server error');
+      const data = await res.json();
+      if (!data?.token) throw new Error('Invalid token response');
+      sessionStorage.setItem(ADMIN_TOKEN_KEY, JSON.stringify({ token: data.token, expiresAt: data.expiresAt }));
+      setToken(data.token);
+      setPassword('');
+      await fetchChatsWithToken(data.token);
+    } catch {
+      setError('Could not connect to Chat Server. Please wait 20-30 seconds if the server is waking up, then try again.');
+      setLoading(false);
+    }
+  };
+
   const handleDelete = async (id) => {
+    if (!window.confirm('Are you sure you want to permanently delete this chat session?')) return;
     try {
       const res = await fetch(`${API_BASE}/api/admin/chats/${encodeURIComponent(id)}`, {
         method: 'DELETE',
-        headers: { 'x-admin-password': password },
+        headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
         setSessions((prev) => prev.filter((s) => s.id !== id));
@@ -142,7 +200,7 @@ export default function AdminChatPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              fetchChats(password);
+              handleLogin(password);
             }}
             className="space-y-4"
           >
@@ -172,12 +230,14 @@ export default function AdminChatPage() {
                 AI Employee Chat Logs
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Auto-cleanup active: chats older than {stats?.retentionDays || 45} days are automatically deleted.
+                {stats?.retentionDays > 0
+                  ? `Auto-cleanup active: chats older than ${stats.retentionDays} days are automatically deleted.`
+                  : 'Permanent archive active: chats are never auto-deleted.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
-                onClick={() => fetchChats(password)}
+                onClick={() => fetchChatsWithToken(token)}
                 className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> Refresh
@@ -190,6 +250,8 @@ export default function AdminChatPage() {
               </button>
               <button
                 onClick={() => {
+                  sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+                  setToken('');
                   setAuthed(false);
                   setPassword('');
                   setSessions([]);
@@ -305,9 +367,10 @@ export default function AdminChatPage() {
                         </a>
                       )}
                       <button
+                        type="button"
                         onClick={() => handleDelete(activeSession.id)}
                         className="p-2 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/40 text-red-600 cursor-pointer"
-                        title="Delete session"
+                        title="Delete this chat session"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

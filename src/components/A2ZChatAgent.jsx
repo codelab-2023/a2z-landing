@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, Sparkles, User, Phone, CheckCircle2 } from 'lucide-react';
+import { MessageSquare, X, Send, Sparkles, User, Phone, CheckCircle2, Pencil, AlertCircle } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 function renderMessageText(text, navigate) {
@@ -86,6 +86,27 @@ function loadSavedChatState() {
   }
 }
 
+function validateLeadForm(name, phone) {
+  const cleanName = String(name || '').trim();
+  if (cleanName.length < 2 || !/[a-zA-Z]{2,}/.test(cleanName)) {
+    return 'Please enter your valid name (at least 2 letters).';
+  }
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length !== 10) {
+    return 'Please enter a valid 10-digit WhatsApp/Phone number.';
+  }
+  if (!/^[6-9]\d{9}$/.test(digits)) {
+    return 'Please enter a real 10-digit Indian mobile number starting with 6, 7, 8, or 9.';
+  }
+  if (new Set(digits).size < 3) {
+    return 'Please enter a real mobile number (repeated digits like 1111111111 or 9999999999 are not allowed).';
+  }
+  if (['9876543210', '6789012345', '7890123456', '8901234567', '9012345678'].includes(digits)) {
+    return 'Please enter a real mobile number (sequential digits are not allowed).';
+  }
+  return '';
+}
+
 export default function A2ZChatAgent() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -106,7 +127,11 @@ export default function A2ZChatAgent() {
   const [input, setInput] = useState('');
   const [leadName, setLeadName] = useState(() => initial?.leadName || '');
   const [leadPhone, setLeadPhone] = useState(() => initial?.leadPhone || '');
-  const [leadSaved, setLeadSaved] = useState(() => Boolean(initial?.leadSaved));
+  const [leadSaved, setLeadSaved] = useState(() =>
+    Boolean(initial?.leadSaved && !validateLeadForm(initial?.leadName || '', initial?.leadPhone || ''))
+  );
+  const [leadError, setLeadError] = useState('');
+  const [isEditingLead, setIsEditingLead] = useState(false);
   const [sending, setSending] = useState(false);
   const scrollRef = useRef(null);
 
@@ -126,6 +151,10 @@ export default function A2ZChatAgent() {
   }, [sessionId, messages, leadName, leadPhone, leadSaved]);
 
   useEffect(() => {
+    if (isOpen) {
+      // Wake up Render free-tier server immediately when user opens chat
+      fetch(`${API_BASE}/api/health`).catch(() => {});
+    }
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
@@ -187,9 +216,20 @@ export default function A2ZChatAgent() {
 
   const handleSaveLead = (e) => {
     e.preventDefault();
-    if (!leadName.trim() || !leadPhone.trim()) return;
+    const digits = leadPhone.replace(/\D/g, '');
+    const err = validateLeadForm(leadName, digits);
+    if (err) {
+      setLeadError(err);
+      return;
+    }
+    setLeadError('');
+    setLeadPhone(digits);
     setLeadSaved(true);
-    sendMessage(`My name is ${leadName.trim()} and my WhatsApp/Phone number is ${leadPhone.trim()}. Please connect me with a specialist.`);
+    if (isEditingLead) {
+      setIsEditingLead(false);
+    } else if (messages.length <= 1) {
+      sendMessage(`My name is ${leadName.trim()} and my WhatsApp/Phone number is ${digits}. Please connect me with a specialist.`);
+    }
   };
 
   return (
@@ -239,114 +279,185 @@ export default function A2ZChatAgent() {
             </button>
           </div>
 
-          {/* Quick Contact Bar */}
+          {/* Pre-chat Gate vs Active Chat */}
           {!leadSaved ? (
             <form
               onSubmit={handleSaveLead}
-              className="px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center gap-1.5 shrink-0"
+              className="flex-1 p-5 flex flex-col justify-center bg-slate-50/70 dark:bg-slate-950/40 space-y-4 overflow-y-auto"
             >
-              <div className="relative flex-1">
-                <User className="w-3 h-3 text-slate-400 absolute left-2 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  value={leadName}
-                  onChange={(e) => setLeadName(e.target.value)}
-                  className="w-full pl-6 pr-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-800 dark:text-white focus:outline-none"
-                />
+              <div className="space-y-1">
+                <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                  {isEditingLead ? 'Update Your Details' : 'Start Chat with Riya'}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Please enter your name and a valid 10-digit WhatsApp/Mobile number to begin chatting.
+                </p>
               </div>
-              <div className="relative flex-1">
-                <Phone className="w-3 h-3 text-slate-400 absolute left-2 top-1/2 -translate-y-1/2" />
-                <input
-                  type="tel"
-                  placeholder="WhatsApp No."
-                  value={leadPhone}
-                  onChange={(e) => setLeadPhone(e.target.value)}
-                  className="w-full pl-6 pr-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-800 dark:text-white focus:outline-none"
-                />
+
+              {leadError && (
+                <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-xs font-semibold flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{leadError}</span>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Full Name *
+                  </label>
+                  <div className="relative">
+                    <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="Enter your name"
+                      value={leadName}
+                      onChange={(e) => {
+                        setLeadName(e.target.value);
+                        if (leadError) setLeadError('');
+                      }}
+                      maxLength={80}
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-[#166B82]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    10-Digit Mobile / WhatsApp Number *
+                  </label>
+                  <div className="relative">
+                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      placeholder="e.g. 9876543211"
+                      value={leadPhone}
+                      onChange={(e) => {
+                        setLeadPhone(e.target.value.replace(/\D/g, '').slice(0, 10));
+                        if (leadError) setLeadError('');
+                      }}
+                      maxLength={10}
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-[#166B82]"
+                    />
+                  </div>
+                </div>
               </div>
-              <button
-                type="submit"
-                className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0 cursor-pointer"
-              >
-                Save
-              </button>
+
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 rounded-xl bg-[#166B82] hover:bg-[#0F5265] text-white text-xs sm:text-sm font-extrabold shadow-md transition-colors cursor-pointer"
+                >
+                  {isEditingLead ? 'Save & Continue Chat' : 'Start Chat'}
+                </button>
+                {isEditingLead && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsEditingLead(false);
+                      setLeadSaved(true);
+                      setLeadError('');
+                    }}
+                    className="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
             </form>
           ) : (
-            <div className="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 shrink-0">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Connected as {leadName} ({leadPhone})</span>
-            </div>
-          )}
-
-          {/* Messages */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`flex ${m.sender === 'visitor' ? 'justify-end' : 'justify-start'}`}
-              >
-                <div
-                  className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed font-medium ${
-                    m.sender === 'visitor'
-                      ? 'bg-[#166B82] text-white rounded-br-sm'
-                      : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-sm shadow-xs'
-                  }`}
+            <>
+              <div className="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Connected as {leadName} ({leadPhone})</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsEditingLead(true);
+                    setLeadSaved(false);
+                    setLeadError('');
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:hover:bg-emerald-900 text-emerald-800 dark:text-emerald-200 text-[10px] font-bold shrink-0 cursor-pointer transition-colors"
+                  title="Edit your details"
                 >
-                  {m.sender === 'agent' ? renderMessageText(m.text, navigate) : m.text}
-                </div>
+                  <Pencil className="w-2.5 h-2.5" />
+                  Edit
+                </button>
               </div>
-            ))}
-            {sending && (
-              <div className="flex justify-start">
-                <div className="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-400 font-semibold">
-                  Riya is typing...
-                </div>
-              </div>
-            )}
 
-            {/* Quick Prompts when conversation just started */}
-            {messages.length <= 2 && (
-              <div className="pt-1 flex flex-wrap gap-1.5">
-                {QUICK_PROMPTS.map((qp) => (
-                  <button
-                    key={qp}
-                    type="button"
-                    onClick={() => sendMessage(qp)}
-                    className="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-[#166B82] dark:text-cyan-400 transition-colors cursor-pointer"
+              {/* Messages */}
+              <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
+                {messages.map((m) => (
+                  <div
+                    key={m.id}
+                    className={`flex ${m.sender === 'visitor' ? 'justify-end' : 'justify-start'}`}
                   >
-                    {qp}
-                  </button>
+                    <div
+                      className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed font-medium ${
+                        m.sender === 'visitor'
+                          ? 'bg-[#166B82] text-white rounded-br-sm'
+                          : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-sm shadow-xs'
+                      }`}
+                    >
+                      {m.sender === 'agent' ? renderMessageText(m.text, navigate) : m.text}
+                    </div>
+                  </div>
                 ))}
-              </div>
-            )}
-          </div>
+                {sending && (
+                  <div className="flex justify-start">
+                    <div className="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-400 font-semibold">
+                      Riya is typing...
+                    </div>
+                  </div>
+                )}
 
-          {/* Input Bar */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendMessage(input);
-            }}
-            className="p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0"
-          >
-            <input
-              type="text"
-              placeholder="Ask about Website, Social Media, Myntra..."
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              maxLength={800}
-              className="flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={!input.trim() || sending}
-              className="p-2.5 rounded-xl bg-[#166B82] hover:bg-[#0F5265] text-white disabled:opacity-50 transition-colors cursor-pointer"
-              aria-label="Send message"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
+                {/* Quick Prompts when conversation just started */}
+                {messages.length <= 2 && (
+                  <div className="pt-1 flex flex-wrap gap-1.5">
+                    {QUICK_PROMPTS.map((qp) => (
+                      <button
+                        key={qp}
+                        type="button"
+                        onClick={() => sendMessage(qp)}
+                        className="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-[#166B82] dark:text-cyan-400 transition-colors cursor-pointer"
+                      >
+                        {qp}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Input Bar */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  sendMessage(input);
+                }}
+                className="p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0"
+              >
+                <input
+                  type="text"
+                  placeholder="Ask about Website, Social Media, Myntra..."
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  maxLength={800}
+                  className="flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={!input.trim() || sending}
+                  className="p-2.5 rounded-xl bg-[#166B82] hover:bg-[#0F5265] text-white disabled:opacity-50 transition-colors cursor-pointer"
+                  aria-label="Send message"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </form>
+            </>
+          )}
         </div>
       )}
     </div>
