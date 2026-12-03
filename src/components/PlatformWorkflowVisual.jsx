@@ -21,9 +21,6 @@ import FlipkartResult6 from '../images/flipkart/flipkart-sales-dashboard-6.webp'
 import MeeshoResult1 from '../images/meesho/meesho-sales-dashboard-1.webp';
 import MeeshoResult2 from '../images/meesho/meesho-sales-dashboard-2.webp';
 import MeeshoResult3 from '../images/meesho/meesho-sales-dashboard-3.webp';
-import MeeshoResult4 from '../images/meesho/meesho-sales-dashboard-4.webp';
-import MeeshoResult5 from '../images/meesho/meesho-sales-dashboard-5.webp';
-import MeeshoResult6 from '../images/meesho/meesho-sales-dashboard-6.webp';
 
 export default function PlatformWorkflowVisual({ data, scrollExpand = false }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -54,12 +51,9 @@ export default function PlatformWorkflowVisual({ data, scrollExpand = false }) {
       ]
     : isMeesho
     ? [
-        { src: MeeshoResult1, alt: 'Meesho Supplier Hub Business Dashboard Result 1' },
-        { src: MeeshoResult2, alt: 'Meesho Supplier Hub Business Dashboard Result 2' },
-        { src: MeeshoResult3, alt: 'Meesho Supplier Hub Business Dashboard Result 3' },
-        { src: MeeshoResult4, alt: 'Meesho Supplier Hub Business Dashboard Result 4' },
-        { src: MeeshoResult5, alt: 'Meesho Supplier Hub Business Dashboard Result 5' },
-        { src: MeeshoResult6, alt: 'Meesho Supplier Hub Ads Dashboard Result 6' },
+        { src: MeeshoResult1, alt: 'Meesho Business Dashboard Overview' },
+        { src: MeeshoResult2, alt: 'Meesho Business Dashboard Analytics' },
+        { src: MeeshoResult3, alt: 'Meesho Supplier Hub Growth Results' },
       ]
     : [
         {
