@@ -5,12 +5,11 @@ import {
   ArrowRight,
   Sparkles,
   BarChart3,
-  ShieldCheck,
   Star,
   Activity,
 } from 'lucide-react';
 import {
-  AmazonIcon, FlipkartIcon, MeeshoIcon,
+  AmazonIcon, FlipkartIcon, MeeshoIcon, MyntraIcon,
   AmazonLogo, FlipkartLogo, MeeshoLogo, MyntraLogo,
 } from './PlatformLogos';
 
@@ -158,12 +157,12 @@ export default function Hero({ onOpenModal }) {
               </div>
             </div>
 
-            {/* Floating Flipkart badge */}
+            {/* Floating Myntra badge */}
             <div className="absolute -top-2 sm:top-0 right-1 sm:-right-4 z-20 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl border border-slate-200 shadow-xl flex items-center gap-2 sm:gap-2.5 animate-float-medium" style={{ animationDelay: '1s' }}>
-              <FlipkartIcon className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+              <MyntraIcon className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
               <div>
-                <p className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wide">Flipkart</p>
-                <p className="text-xs sm:text-sm font-extrabold text-[#0B3B48]">1,000+ Sellers</p>
+                <p className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wide">Myntra</p>
+                <p className="text-xs sm:text-sm font-extrabold text-[#0B3B48]">500+ Brands</p>
               </div>
             </div>
 
@@ -176,17 +175,12 @@ export default function Hero({ onOpenModal }) {
               </div>
             </div>
 
-            {/* Floating Policy badge */}
+            {/* Floating Flipkart badge */}
             <div className="absolute -bottom-3 sm:-bottom-5 right-2 sm:-right-2 z-20 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl border border-slate-200 shadow-xl flex items-center gap-2 sm:gap-2.5 animate-float-fast" style={{ animationDelay: '1.5s' }}>
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#166B82]/10 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#166B82]" />
-              </div>
+              <FlipkartIcon className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
               <div>
-                <p className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wide">Policy</p>
-                <p className="text-[11px] sm:text-xs font-extrabold text-emerald-600 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  100% Safe
-                </p>
+                <p className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wide">Flipkart</p>
+                <p className="text-xs sm:text-sm font-extrabold text-[#0B3B48]">1,000+ Sellers</p>
               </div>
             </div>
 
