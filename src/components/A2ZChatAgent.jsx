@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, Sparkles, User, Phone, CheckCircle2, Pencil, AlertCircle } from 'lucide-react';
+import { X, Send, User, Phone, CheckCircle2, Pencil, AlertCircle } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import AdvisorAvatarImg from '../images/chat-advisor-icon.webp';
 
 function renderMessageText(text, navigate) {
   const parts = String(text || '').split(/(https:\/\/a2z-aaradhya\.com[^\s),.!?;:]*)/g);
@@ -107,6 +108,18 @@ function validateLeadForm(name, phone) {
   return '';
 }
 
+function AdvisorAvatar({ className = 'w-9 h-9' }) {
+  return (
+    <img
+      src={AdvisorAvatarImg}
+      alt="Riya - A2Z Aaradhya Live Support"
+      className={`${className} object-contain`}
+      loading="eager"
+      decoding="async"
+    />
+  );
+}
+
 export default function A2ZChatAgent() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -133,7 +146,16 @@ export default function A2ZChatAgent() {
   const [leadError, setLeadError] = useState('');
   const [isEditingLead, setIsEditingLead] = useState(false);
   const [sending, setSending] = useState(false);
+  const [showTeaser, setShowTeaser] = useState(false);
+  const [pendingPrompt, setPendingPrompt] = useState('');
   const scrollRef = useRef(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowTeaser(true);
+    }, 1800);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     try {
@@ -173,7 +195,7 @@ export default function A2ZChatAgent() {
     setSending(true);
 
     const startedAt = Date.now();
-    const minTypingMs = 1300;
+    const minTypingMs = 550;
     let replyText = '';
 
     try {
@@ -227,45 +249,124 @@ export default function A2ZChatAgent() {
     setLeadSaved(true);
     if (isEditingLead) {
       setIsEditingLead(false);
+    } else if (pendingPrompt) {
+      const promptToRun = pendingPrompt;
+      setPendingPrompt('');
+      sendMessage(`My name is ${leadName.trim()} (${digits}). ${promptToRun}`);
     } else if (messages.length <= 1) {
       sendMessage(`My name is ${leadName.trim()} and my WhatsApp/Phone number is ${digits}. Please connect me with a specialist.`);
     }
   };
 
+  const handleLauncherQuickClick = (promptText) => {
+    setIsOpen(true);
+    setShowTeaser(false);
+    if (leadSaved) {
+      sendMessage(promptText);
+    } else {
+      setPendingPrompt(promptText);
+    }
+  };
+
   return (
-    <div className="fixed left-4 sm:left-6 bottom-5 z-40">
+    <div className="fixed right-4 sm:right-6 bottom-4 sm:bottom-5 z-50">
       {!isOpen ? (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#166B82] hover:bg-[#0F5265] text-white shadow-xl shadow-cyan-900/25 border border-cyan-400/30 transition-all hover:-translate-y-0.5 cursor-pointer"
-          aria-label="Chat with A2Z Specialist"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-          </span>
-          <MessageSquare className="w-4 h-4 shrink-0" />
-          <span className="text-xs sm:text-sm font-extrabold tracking-tight">
-            Chat with A2Z Expert
-          </span>
-        </button>
+        <div className="relative flex items-end justify-end">
+          {/* Proactive Human Greeting Bubble positioned cleanly to the left of the button stack */}
+          {showTeaser && (
+            <div className="hidden sm:flex flex-col items-end gap-1.5 mr-3 mb-1 animate-fade-in">
+              <div className="relative bg-white dark:bg-slate-900 text-slate-800 dark:text-white px-4 py-2.5 rounded-2xl rounded-br-sm shadow-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 pr-7 whitespace-nowrap">
+                <span>👋 Hi! How can we help?</span>
+                <button
+                  type="button"
+                  onClick={() => setShowTeaser(false)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                  aria-label="Dismiss greeting"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleLauncherQuickClick('I have a question about your services.')}
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-cyan-50 dark:hover:bg-slate-800 text-[#166B82] dark:text-cyan-300 border border-[#166B82]/30 shadow-md text-[11px] font-bold transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+                >
+                  I have a question
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLauncherQuickClick('Tell me more about Website, Social Media & E-Commerce growth.')}
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-cyan-50 dark:hover:bg-slate-800 text-[#166B82] dark:text-cyan-300 border border-[#166B82]/30 shadow-md text-[11px] font-bold transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+                >
+                  Tell me more
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Curved "We Are Here!" Avatar Launcher */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(true);
+              setShowTeaser(false);
+            }}
+            className="group relative flex items-end gap-1 cursor-pointer focus:outline-none"
+            aria-label="Chat with Riya at A2Z Aaradhya"
+          >
+            <span className="text-xl sm:text-2xl mb-1 animate-bounce origin-bottom-right select-none" aria-hidden="true">
+              👋
+            </span>
+            <div className="relative flex flex-col items-center">
+              <svg
+                viewBox="0 0 130 42"
+                className="w-24 sm:w-28 h-8 -mb-2.5 overflow-visible pointer-events-none select-none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <path id="a2zWeAreHereArc" d="M 10,38 A 56,56 0 0,1 120,38" />
+                </defs>
+                <text
+                  fill="#166B82"
+                  stroke="#FFFFFF"
+                  strokeWidth="4"
+                  paintOrder="stroke"
+                  fontSize="14"
+                  fontWeight="900"
+                  letterSpacing="0.5"
+                >
+                  <textPath href="#a2zWeAreHereArc" startOffset="50%" textAnchor="middle">
+                    We Are Here!
+                  </textPath>
+                </text>
+              </svg>
+              <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1 shadow-2xl border-2 border-[#166B82] group-hover:scale-105 transition-transform">
+                <AdvisorAvatar className="w-full h-full rounded-full" />
+                <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-rose-600 text-white text-[11px] font-black flex items-center justify-center shadow-md border-2 border-white">
+                  1
+                </span>
+                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" />
+              </div>
+            </div>
+          </button>
+        </div>
       ) : (
         <div className="w-[calc(100vw-2rem)] sm:w-[370px] h-[520px] max-h-[82vh] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0B3B48] to-[#166B82] px-4 py-3.5 text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-black text-sm">
-                R
+              <div className="relative w-9 h-9 rounded-full bg-white p-0.5 shrink-0">
+                <AdvisorAvatar className="w-full h-full rounded-full" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0B3B48]" />
               </div>
               <div>
-                <p className="text-sm font-extrabold leading-tight flex items-center gap-1.5">
+                <p className="text-sm font-extrabold leading-tight">
                   Riya • A2Z Aaradhya
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 </p>
                 <p className="text-[11px] text-emerald-300 font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Growth Advisor • Online
+                  Senior Growth Advisor • Online
                 </p>
               </div>
             </div>
