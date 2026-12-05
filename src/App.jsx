@@ -3,11 +3,12 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import FloatingCTA from './components/FloatingCTA';
-import AuditFormModal from './components/AuditFormModal';
-import A2ZChatAgent from './components/A2ZChatAgent';
 import { ThemeProvider } from './contexts/ThemeContext';
-import ThemeOverlay from './components/ThemeOverlay';
+
+const FloatingCTA = lazy(() => import('./components/FloatingCTA'));
+const AuditFormModal = lazy(() => import('./components/AuditFormModal'));
+const A2ZChatAgent = lazy(() => import('./components/A2ZChatAgent'));
+const ThemeOverlay = lazy(() => import('./components/ThemeOverlay'));
 
 // Critical Homepage imported eagerly for instant First Contentful Paint
 import HomePage from './pages/HomePage';
@@ -70,7 +71,9 @@ export default function App() {
     <Router>
       <ScrollToTop />
       {/* 🎨 Theme Overlay — renders snowfall / other effects */}
-      <ThemeOverlay />
+      <Suspense fallback={null}>
+        <ThemeOverlay />
+      </Suspense>
       <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-[#166B82] selection:text-white flex flex-col justify-between">
         
         {/* Header Navigation */}
@@ -139,17 +142,25 @@ export default function App() {
         <Footer onOpenModal={handleOpenModal} />
 
         {/* Audit Request Modal */}
-        <AuditFormModal 
-          isOpen={modalOpen} 
-          onClose={handleCloseModal} 
-          modalType={modalType} 
-        />
+        <Suspense fallback={null}>
+          {modalOpen && (
+            <AuditFormModal
+              isOpen={modalOpen}
+              onClose={handleCloseModal}
+              modalType={modalType}
+            />
+          )}
+        </Suspense>
 
         {/* Floating Helpline Buttons */}
-        <FloatingCTA onOpenModal={handleOpenModal} />
+        <Suspense fallback={null}>
+          <FloatingCTA onOpenModal={handleOpenModal} />
+        </Suspense>
 
-        {/* AI Employee Chat Agent */}
-        <A2ZChatAgent />
+        {/* Live Support Chat Agent */}
+        <Suspense fallback={null}>
+          <A2ZChatAgent />
+        </Suspense>
       </div>
     </Router>
     </ThemeProvider>

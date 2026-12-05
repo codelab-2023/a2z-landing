@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import TrustStats from '../components/TrustStats';
-import FreeOfferBanner from '../components/FreeOfferBanner';
-import SecuritySection from '../components/SecuritySection';
 import AnimateOnScroll from '../components/AnimateOnScroll';
 import SEO from '../components/SEO';
-import ReviewsSlider from '../components/ReviewsSlider';
-import BrandLogoSlider from '../components/BrandLogoSlider';
 import { defaultFaqs } from '../components/FaqSection';
 import EcommerceDashboardImg from '../images/dashboard/ecommerce-growth-dashboard.webp';
+
+const FreeOfferBanner = lazy(() => import('../components/FreeOfferBanner'));
+const SecuritySection = lazy(() => import('../components/SecuritySection'));
+const ReviewsSlider = lazy(() => import('../components/ReviewsSlider'));
+const BrandLogoSlider = lazy(() => import('../components/BrandLogoSlider'));
 import {
   ArrowRight, Layers, ChevronRight, Share2, Globe, Store, UserPlus, ShieldAlert
 } from 'lucide-react';
@@ -177,7 +178,9 @@ export default function HomePage({ onOpenModal }) {
       </section>
 
       {/* Free Offer Banner */}
-      <FreeOfferBanner onOpenModal={onOpenModal} />
+      <Suspense fallback={<div className="min-h-[120px]" />}>
+        <FreeOfferBanner onOpenModal={onOpenModal} />
+      </Suspense>
 
       {/* ── Quick Navigation Cards ── */}
       <section className="py-10 sm:py-20 bg-slate-50 border-y border-slate-200">
@@ -294,13 +297,19 @@ export default function HomePage({ onOpenModal }) {
       </section>
 
       {/* Security / Trust Footer Strip */}
-      <SecuritySection />
+      <Suspense fallback={<div className="min-h-[160px]" />}>
+        <SecuritySection />
+      </Suspense>
 
       {/* Brand & Marketplaces We Have Scaled Slider */}
-      <BrandLogoSlider />
+      <Suspense fallback={<div className="min-h-[160px]" />}>
+        <BrandLogoSlider />
+      </Suspense>
 
       {/* Reviews Slider */}
-      <ReviewsSlider />
+      <Suspense fallback={<div className="min-h-[260px]" />}>
+        <ReviewsSlider />
+      </Suspense>
     </div>
   );
 }

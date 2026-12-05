@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 
 // Amazon 3D Slides
-import Slide1Img from '../images/amazon/slide-ads-3d.png';
-import Slide2Img from '../images/amazon/slide-devices-mockup.png';
-import Slide3Img from '../images/amazon/slide-ecommerce-boxes.png';
+import Slide1Img from '../images/amazon/slide-ads-3d.webp';
+import Slide2Img from '../images/amazon/slide-devices-mockup.webp';
+import Slide3Img from '../images/amazon/slide-ecommerce-boxes.webp';
 
 // Flipkart 3D Slides
 import FlipkartSlide1Img from '../images/flipkart/flipkart-seller-hub-3d.webp';
