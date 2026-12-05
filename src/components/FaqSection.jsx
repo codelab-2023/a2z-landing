@@ -39,6 +39,10 @@ export const defaultFaqs = [
     question: "Where are A2Z Aaradhya offices located for in-person meetings?",
     answer: "We have 7 physical branches across India: 4 offices in Surat (Simada Corporate HQ, Katargam, Adajan, Bhatar), Ahmedabad (Nikol), Rajkot (150ft Ring Road), and Delhi (Chandni Chowk). Sellers are welcome to visit our offices or connect with us on WhatsApp at +91 97378 91687."
   },
+  {
+    question: "Can I get a free instant consultation online for Website Development, Meta Ads, or Marketplace Growth?",
+    answer: "Yes! Click the live support chat icon on the bottom-right of a2z-aaradhya.com anytime (24/7) to chat directly with our Growth Advisor Riya, get instant answers about Shopify, WordPress, Social Media, Amazon, Flipkart, Myntra & Meesho, and book a free specialist callback."
+  },
 ];
 
 export default function FaqSection({ onOpenModal }) {

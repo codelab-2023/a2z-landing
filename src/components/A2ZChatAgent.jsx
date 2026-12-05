@@ -269,13 +269,13 @@ export default function A2ZChatAgent() {
   };
 
   return (
-    <div className="fixed right-4 sm:right-6 bottom-4 sm:bottom-5 z-50">
+    <div id="a2z-live-chat" className="fixed right-4 sm:right-6 bottom-4 sm:bottom-5 z-50">
       {!isOpen ? (
         <div className="relative flex items-end justify-end">
           {/* Proactive Human Greeting Bubble positioned cleanly to the left of the button stack */}
           {showTeaser && (
-            <div className="hidden sm:flex flex-col items-end gap-1.5 mr-3 mb-1 animate-fade-in">
-              <div className="relative bg-white dark:bg-slate-900 text-slate-800 dark:text-white px-4 py-2.5 rounded-2xl rounded-br-sm shadow-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 pr-7 whitespace-nowrap">
+            <div className="flex flex-col items-end gap-1.5 mr-2.5 sm:mr-3 mb-1 animate-fade-in max-w-[215px] sm:max-w-none">
+              <div className="relative bg-white dark:bg-slate-900 text-slate-800 dark:text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl rounded-br-sm shadow-xl border border-slate-200 dark:border-slate-700 text-[11px] sm:text-sm font-bold flex items-center gap-2 pr-7 sm:whitespace-nowrap">
                 <span>👋 Hi! How can we help?</span>
                 <button
                   type="button"

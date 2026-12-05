@@ -131,7 +131,7 @@ export default function SEO({
 
     // Description & Keywords
     if (description) setMetaTag('name', 'description', description);
-    const defaultBusinessKeywords = "website development company in surat, best web development agency gujarat, ecommerce website development india, shopify store developer india, shopify expert surat, wordpress website design company, woocommerce store development, custom react website development, nextjs web agency india, business website design surat, d2c website developer india, b2b portal development, landing page design for meta ads, affordable website development india, social media marketing agency surat, best digital marketing agency in surat, meta ads agency india, facebook ads management agency, instagram ads for ecommerce, viral instagram reels agency, social media management company india, lead generation agency surat, performance marketing agency gujarat, influencer marketing agency india, content creation agency surat, branding agency gujarat, whatsapp lead generation ads, roas optimization agency, best ecommerce service provider company, amazon seller central account management, amazon ppc ads optimization agency, flipkart seller growth agency, meesho high volume cataloging, myntra fashion brand onboarding, account reinstatement service, ecommerce agency surat ahmedabad rajkot vadodara mumbai delhi, A2Z Aaradhya";
+    const defaultBusinessKeywords = "website development company in surat, best web development agency gujarat, ecommerce website development india, shopify store developer india, shopify expert surat, wordpress website design company, woocommerce store development, custom react website development, nextjs web agency india, business website design surat, d2c website developer india, b2b portal development, landing page design for meta ads, affordable website development india, social media marketing agency surat, best digital marketing agency in surat, meta ads agency india, facebook ads management agency, instagram ads for ecommerce, viral instagram reels agency, social media management company india, lead generation agency surat, performance marketing agency gujarat, influencer marketing agency india, content creation agency surat, branding agency gujarat, whatsapp lead generation ads, roas optimization agency, free website consultation india, instant ecommerce growth audit, live chat ecommerce expert surat, free shopify consultation, free meta ads audit india, 24/7 seller support chat, best ecommerce service provider company, amazon seller central account management, amazon ppc ads optimization agency, flipkart seller growth agency, meesho high volume cataloging, myntra fashion brand onboarding, account reinstatement service, ecommerce agency surat ahmedabad rajkot vadodara mumbai delhi, A2Z Aaradhya";
     setMetaTag('name', 'keywords', keywords ? `${keywords}, ${defaultBusinessKeywords}` : defaultBusinessKeywords);
     setMetaTag('name', 'author', siteConfig.name);
 
@@ -190,6 +190,17 @@ export default function SEO({
         image: siteConfig.defaultOgImage,
         telephone: siteConfig.phone,
         email: siteConfig.email,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'Live Growth Advisor & Customer Support',
+            telephone: siteConfig.phone,
+            email: siteConfig.email,
+            url: `${siteConfig.siteUrl}/#a2z-live-chat`,
+            availableLanguage: ['English', 'Hindi', 'Gujarati'],
+            areaServed: 'IN',
+          },
+        ],
         priceRange: '₹₹',
         aggregateRating: {
           '@type': 'AggregateRating',
@@ -342,13 +353,6 @@ export default function SEO({
               },
             },
           ],
-        },
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: siteConfig.phone,
-          contactType: 'customer service',
-          areaServed: 'IN',
-          availableLanguage: ['en', 'hi', 'gu'],
         },
         sameAs: [
           'https://www.instagram.com/a2z_aaradhya_pvt.ltd',
