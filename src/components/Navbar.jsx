@@ -453,6 +453,14 @@ export default function Navbar({ onOpenModal }) {
           </Link>
 
           <Link
+            to="/blog"
+            className={`text-base font-extrabold transition-colors ${location.pathname.startsWith('/blog') ? 'text-[#166B82]' : 'text-slate-700 hover:text-[#166B82]'
+              }`}
+          >
+            Blog
+          </Link>
+
+          <Link
             to="/contact"
             className={`text-base font-extrabold transition-colors ${isActive('/contact') ? 'text-[#166B82]' : 'text-slate-700 hover:text-[#166B82]'
               }`}
@@ -634,6 +642,14 @@ export default function Navbar({ onOpenModal }) {
               className={`px-3 py-2 rounded-lg font-bold text-sm ${isActive('/careers') ? 'bg-[#166B82]/10 text-[#166B82]' : 'text-slate-800'}`}
             >
               Careers
+            </Link>
+
+            <Link
+              to="/blog"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`px-3 py-2 rounded-lg font-bold text-sm ${location.pathname.startsWith('/blog') ? 'bg-[#166B82]/10 text-[#166B82]' : 'text-slate-800'}`}
+            >
+              Growth Blog
             </Link>
 
             <Link

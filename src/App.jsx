@@ -24,6 +24,7 @@ const CareersPage = lazy(() => import('./pages/CareersPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
 const AdminChatPage = lazy(() => import('./pages/AdminChatPage'));
 
 // 9 Dedicated Individual Service Pages (Code-split for instant FCP)
@@ -118,6 +119,8 @@ export default function App() {
               <Route path="/about/gallery" element={<GalleryPage />} />
               <Route path="/branches" element={<BranchesPage />} />
               <Route path="/careers" element={<CareersPage />} />
+              <Route path="/blog" element={<BlogPage onOpenModal={handleOpenModal} />} />
+              <Route path="/blog/:slug" element={<BlogPage onOpenModal={handleOpenModal} />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/faq" element={<FaqPage onOpenModal={handleOpenModal} />} />

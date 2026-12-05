@@ -93,6 +93,7 @@ export default function SEO({
   ogImage,
   breadcrumbs = [],
   faqs = [],
+  article = null,
   noindex = false,
 }) {
   const location = useLocation();
@@ -663,6 +664,30 @@ export default function SEO({
       })),
     });
 
+    if (article?.headline) {
+      schemaGraph.push({
+        '@type': 'BlogPosting',
+        headline: article.headline,
+        description: article.description || description,
+        image,
+        datePublished: article.datePublished || '2026-12-01',
+        dateModified: article.datePublished || '2026-12-05',
+        articleSection: article.category || 'E-Commerce & Digital Growth',
+        author: {
+          '@type': 'Person',
+          name: article.author || 'A2Z Aaradhya Growth Team',
+        },
+        publisher: {
+          '@id': `${siteConfig.siteUrl}/#organization`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        inLanguage: 'en-IN',
+      });
+    }
+
     const schemaData = {
       '@context': 'https://schema.org',
       '@graph': schemaGraph,
@@ -677,7 +702,7 @@ export default function SEO({
     }
     scriptTag.textContent = JSON.stringify(schemaData);
 
-  }, [fullTitle, description, keywords, canonicalUrl, ogType, image, currentPath, breadcrumbs, faqs, noindex]);
+  }, [fullTitle, description, keywords, canonicalUrl, ogType, image, currentPath, breadcrumbs, faqs, article, noindex]);
 
   return null;
 }

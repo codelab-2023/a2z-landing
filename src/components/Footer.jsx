@@ -133,6 +133,7 @@ export default function Footer({ onOpenModal }) {
               <li><Link to="/about/gallery" className="hover:text-[#9ED6CD] transition-colors">Company Gallery</Link></li>
               <li><Link to="/branches" className="hover:text-[#9ED6CD] transition-colors">Our Regional Branches</Link></li>
               <li><Link to="/careers" className="hover:text-[#9ED6CD] transition-colors">Career Opportunities</Link></li>
+              <li><Link to="/blog" className="hover:text-[#9ED6CD] transition-colors">Growth Blog (42 Guides)</Link></li>
             </ul>
           </div>
 
