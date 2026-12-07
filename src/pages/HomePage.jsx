@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import TrustStats from '../components/TrustStats';
@@ -6,6 +6,8 @@ import AnimateOnScroll from '../components/AnimateOnScroll';
 import SEO from '../components/SEO';
 import { defaultFaqs } from '../components/FaqSection';
 import EcommerceDashboardImg from '../images/dashboard/ecommerce-growth-dashboard.webp';
+import WebsiteDevImg from '../images/dashboard/website-development-showcase.webp';
+import SocialMediaImg from '../images/dashboard/social-media-marketing-showcase.webp';
 
 const FreeOfferBanner = lazy(() => import('../components/FreeOfferBanner'));
 const SecuritySection = lazy(() => import('../components/SecuritySection'));
@@ -19,6 +21,29 @@ import {
 } from '../components/PlatformLogos';
 
 export default function HomePage({ onOpenModal }) {
+  const aboutSlides = [
+    {
+      src: WebsiteDevImg,
+      alt: 'A2Z Aaradhya Custom Website Development — Shopify, WordPress & React',
+    },
+    {
+      src: EcommerceDashboardImg,
+      alt: 'A2Z Aaradhya E-commerce Growth Dashboard across Amazon, Myntra, Flipkart & Meesho',
+    },
+    {
+      src: SocialMediaImg,
+      alt: 'A2Z Aaradhya Social Media Management — Instagram, Facebook & Meta Ads',
+    },
+  ];
+  const [aboutSlideIdx, setAboutSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setAboutSlideIdx((prev) => (prev + 1) % aboutSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [aboutSlides.length]);
+
   const quickLinks = [
     {
       orderNum: '01',
@@ -141,16 +166,34 @@ export default function HomePage({ onOpenModal }) {
       <section className="py-10 sm:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div className="overflow-hidden rounded-2xl sm:rounded-[28px] border border-slate-200 bg-slate-100 shadow-xl shadow-slate-200/60 group">
-              <img
-                src={EcommerceDashboardImg}
-                alt="A2Z Aaradhya E-commerce Growth Dashboard across Amazon, Myntra, Flipkart & Meesho"
-                width="640"
-                height="420"
-                loading="lazy"
-                decoding="async"
-                className="w-full aspect-[16/10] sm:aspect-auto sm:h-[420px] object-cover object-[38%_center] lg:object-center group-hover:scale-105 transition-transform duration-500"
-              />
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-[28px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60 aspect-[16/9]">
+              {aboutSlides.map((slide, idx) => (
+                <img
+                  key={idx}
+                  src={slide.src}
+                  alt={slide.alt}
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                  className={`absolute inset-0 w-full h-full object-contain object-center transition-opacity duration-700 ease-in-out ${
+                    idx === aboutSlideIdx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                  }`}
+                />
+              ))}
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-white/90 px-3 py-1.5 rounded-full shadow-md border border-slate-200">
+                {aboutSlides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setAboutSlideIdx(idx)}
+                    aria-label={`Show slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      idx === aboutSlideIdx ? 'w-6 bg-[#166B82]' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
 
             <div className="space-y-5 text-left">
