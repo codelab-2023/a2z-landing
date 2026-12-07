@@ -51,6 +51,11 @@ function getLocalFallbackReply(text) {
       ? "Bilkul! Humari Social Media team viral Instagram Reels, content calendar aur high-ROAS Meta Ads chalati hai. Aapka business kis category ka hai?"
       : "Hi! Our Social Media team handles viral Instagram Reels, content calendars, and high-ROAS Meta Ads. What category is your brand in?";
   }
+  if (/\b(order|orders|odar|kitne|how many|reach|sales)\b/i.test(q) && /\b(kitne|how many|reach|first|month|aayenge|milega|aayega|order|orders)\b/i.test(q)) {
+    return hinglish
+      ? "Orders aapke product, pricing aur quality par depend karte hain — hum koi fixed order number promise nahi karte. Agar aapki product quality aur price strong hogi, toh orders apne aap aayenge, aur humari team listing SEO aur ads se poori help karegi!"
+      : "We never promise a fixed order number, because orders depend completely on your product, pricing, and quality. If your product quality and pricing are strong, orders come naturally — and our team helps you with clean cataloging, SEO, and ads!";
+  }
   if (q.includes('myntra')) {
     return hinglish
       ? "Haanji, hum Myntra onboarding, brand approval, catalog QC aur EORS sale growth sab handle karte hain (active GSTIN zaroori hota hai). Kya aapka brand trademark registered hai?"
