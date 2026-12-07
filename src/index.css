@@ -32,7 +32,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -138,13 +138,9 @@
    GLASSMORPHISM — LIGHT (GPU OPTIMISED)
    ===================================================== */
 .glass-card-light {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.98);
   border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow: 0 4px 24px rgba(22, 107, 130, 0.07);
-  transform: translateZ(0);
-  will-change: transform;
 }
 
 .glass-card-light-hover {

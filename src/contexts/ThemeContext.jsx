@@ -16,14 +16,9 @@ const ThemeContext = createContext({
 });
 
 export function ThemeProvider({ children }) {
-  // ── Seasonal theme (Defaults to Winter Snow) ──────────────────────────────
+  // ── Seasonal theme (Defaults to clean Normal mode for buttery 60-120fps scroll) ──
   const [theme, setThemeState] = useState(() => {
-    const saved = localStorage.getItem('a2z-theme');
-    if (!saved || saved === 'normal') {
-      localStorage.setItem('a2z-theme', 'snow');
-      return 'snow';
-    }
-    return saved;
+    return localStorage.getItem('a2z-theme') || 'normal';
   });
 
   const setTheme = (t) => {
