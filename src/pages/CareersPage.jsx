@@ -40,81 +40,91 @@ export default function CareersPage() {
   const jobRoles = [
     {
       id: 1,
-      title: "Sales Head",
-      department: "Sales & Leadership",
-      location: "Simada, Nana Varachha, Surat",
-      salary: "₹4 - 5 LPA",
-      description: "Lead and manage BDE teams across branches, drive revenue growth, and achieve strategic business targets.",
-      requirements: [
-        "5-8 Years of Experience in Sales & Business Development",
-        "Experience in Team Handling and Leadership",
-        "Ability to Manage BDE Teams Across Multiple Branches",
-        "Strong Lead Generation & Client Acquisition Skills",
-        "Excellent Client Coordination & Relationship Management",
-        "Target-Oriented with Strong Negotiation Skills",
-        "Strategic Planning and Sales Performance Management",
-        "Ability to Drive Revenue Growth and Achieve Business Targets"
-      ]
-    },
-    {
-      id: 2,
-      title: "Business Development Executive",
+      title: "Business Development Executive (BDE)",
       department: "Sales & Client Acquisition",
-      location: "Surat",
-      salary: "₹2 - 3 LPA",
-      description: "Drive client acquisition, lead generation, and build strong relationships in the e-commerce service industry.",
+      location: "Rajkot",
+      city: "Rajkot",
+      state: "GJ",
+      postalCode: "360004",
+      salary: "₹2.5 – 3.5 LPA + Incentives",
+      minSalary: 250000,
+      maxSalary: 350000,
+      description: "Drive client acquisition, generate business opportunities, and build strong client relationships in the e-commerce service industry. Salary Structure: In-hand Salary + Performance-Based Incentives.",
       requirements: [
-        "2-3 Years of Experience in the Service Industry",
+        "2–3 Years of Experience in Sales / Business Development",
         "Strong Communication & Negotiation Skills",
-        "Lead Generation & Client Acquisition Experience",
-        "Ability to Build and Maintain Client Relationships",
-        "Sales & Business Development Knowledge",
+        "Company-Provided Leads – Calling and Follow-ups",
+        "Lead Conversion & Client Acquisition Experience",
+        "Payment Collection from Clients",
         "Target-Oriented and Self-Motivated"
       ]
     },
     {
-      id: 3,
-      title: "Key Account Manager – Amazon",
-      department: "Amazon Marketplace Management",
-      location: "Simada, Nana Varachha, Surat",
-      salary: "₹3 - 3.5 LPA",
-      description: "Handle Amazon seller accounts, manage catalogs, PPC campaigns, and optimize store performance.",
+      id: 2,
+      title: "E-Commerce Listing Executive",
+      department: "Marketplace Cataloging & Operations",
+      location: "Simada & Adajan, Surat",
+      city: "Surat",
+      state: "GJ",
+      postalCode: "395010",
+      salary: "₹1 – 1.5 LPA",
+      minSalary: 100000,
+      maxSalary: 150000,
+      description: "Manage product listings, maintain accurate product information, and support marketplace operations across e-commerce platforms.",
       requirements: [
-        "3-4 Years of Amazon Marketplace Experience",
-        "Seller Central Knowledge",
-        "Account Management Skills",
-        "Catalog & Listing Management",
-        "Performance Optimization Skills"
+        "Freshers Can Apply",
+        "Graduation is Compulsory",
+        "Basic Computer Knowledge",
+        "Knowledge of MS Excel and Internet",
+        "Attention to Detail and Data Accuracy",
+        "Willingness to Learn E-Commerce Platforms"
+      ]
+    },
+    {
+      id: 3,
+      title: "Key Account Manager (KAM)",
+      department: "Marketplace Account Management",
+      location: "Location – To Be Confirmed",
+      city: "Surat",
+      state: "GJ",
+      postalCode: "395010",
+      salary: "As per Experience",
+      description: "Manage e-commerce marketplace accounts, improve product visibility, optimize campaigns, and drive sales growth across Amazon, Flipkart, Meesho & Myntra.",
+      requirements: [
+        "1–5 Years of Experience in E-Commerce",
+        "Hands-on Experience with Amazon, Flipkart, Meesho & Myntra",
+        "Product Listing, Cataloguing & Optimization",
+        "Amazon PPC & Marketplace Ads Management",
+        "A+ Content Creation and Management",
+        "Keyword Research & Product Ranking Optimization",
+        "Campaign Planning and Sales Growth",
+        "Account Health Monitoring & Performance Analysis",
+        "Inventory, Orders & Marketplace Operations Management",
+        "Strong Client Communication and Account Management Skills"
       ]
     },
     {
       id: 4,
-      title: "Key Account Manager – Flipkart",
-      department: "Flipkart Marketplace Management",
-      location: "Simada, Nana Varachha, Surat",
-      salary: "₹3 - 3.5 LPA",
-      description: "Handle Flipkart seller accounts, manage catalogs, PLA campaigns, and improve sales performance.",
+      title: "Sales Manager",
+      department: "Sales & Leadership",
+      location: "Simada, Surat",
+      city: "Surat",
+      state: "GJ",
+      postalCode: "395010",
+      salary: "₹3 – 3.5 LPA",
+      minSalary: 300000,
+      maxSalary: 350000,
+      description: "Lead the sales team, drive revenue growth, acquire new clients, and achieve business development targets.",
       requirements: [
-        "3-4 Years of Flipkart Experience",
-        "Flipkart Seller Hub Knowledge",
-        "Account Management Skills",
-        "Catalog & Listing Management",
-        "Sales Growth & Performance Management"
-      ]
-    },
-    {
-      id: 5,
-      title: "Key Account Manager – Meesho",
-      department: "Meesho Marketplace Management",
-      location: "Simada, Nana Varachha, Surat",
-      salary: "₹3 - 3.5 LPA",
-      description: "Manage Meesho seller accounts, operations, catalog uploads, and marketplace growth activities.",
-      requirements: [
-        "3-4 Years of Meesho Experience",
-        "Meesho Seller Panel Knowledge",
-        "Account Management Skills",
-        "Product Listing & Catalog Management",
-        "Marketplace Operations Experience"
+        "Lead and Manage the Sales Team",
+        "Develop and Execute Sales Strategies",
+        "Generate New Business Opportunities",
+        "Achieve Monthly and Quarterly Sales Targets",
+        "Handle Client Meetings and Negotiations",
+        "Monitor Sales Performance and Team Productivity",
+        "Build and Maintain Strong Client Relationships",
+        "Drive Revenue Growth and Business Expansion",
+        "Prepare Sales Reports and Performance Updates"
       ]
     }
   ];
@@ -211,10 +221,25 @@ export default function CareersPage() {
   return (
     <div className="pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-20">
       <SEO
-        title="Careers & Job Openings in E-Commerce Management | A2Z Aaradhya"
-        description="Explore current career opportunities at A2Z Aaradhya. Apply for Key Account Manager (Amazon, Myntra, Flipkart, Meesho), BDE, and Sales Head roles in Surat, Gujarat."
-        keywords="A2Z Aaradhya careers, e-commerce jobs Surat, Amazon account manager jobs, Flipkart manager jobs, sales head hiring"
+        title="Ecommerce Jobs in Surat & Rajkot | BDE, Listing Executive, KAM & Sales Manager | A2Z Aaradhya"
+        description="Now hiring in Surat (Simada & Adajan) and Rajkot! Apply for Business Development Executive (BDE - ₹2.5-3.5 LPA + Incentives), E-Commerce Listing Executive (Freshers), Key Account Manager (KAM), and Sales Manager (₹3-3.5 LPA) at A2Z Aaradhya."
+        keywords="business development executive job rajkot, bde vacancy rajkot, ecommerce listing executive job surat, fresher ecommerce job simada adajan surat, key account manager amazon flipkart meesho myntra job, sales manager job simada surat, ecommerce jobs in surat gujarat, A2Z Aaradhya careers, urgent hiring surat rajkot"
         canonicalPath="/careers"
+        jobs={jobRoles}
+        faqs={[
+          {
+            question: "What job openings are currently available at A2Z Aaradhya in Surat and Rajkot?",
+            answer: "A2Z Aaradhya is currently hiring for Business Development Executive (BDE) in Rajkot (₹2.5–3.5 LPA + Incentives), E-Commerce Listing Executive in Simada & Adajan, Surat (₹1–1.5 LPA, freshers welcome), Key Account Manager (KAM) for Amazon/Flipkart/Meesho/Myntra, and Sales Manager in Simada, Surat (₹3–3.5 LPA)."
+          },
+          {
+            question: "Can freshers apply for E-Commerce jobs at A2Z Aaradhya in Surat?",
+            answer: "Yes! Freshers with graduation, basic computer skills, and MS Excel knowledge can apply for the E-Commerce Listing Executive opening in Simada & Adajan, Surat."
+          },
+          {
+            question: "How can candidates apply for a job at A2Z Aaradhya?",
+            answer: "Candidates can click Apply Now on any open role on a2z-aaradhya.com/careers, upload their resume, and submit directly to our HR team on WhatsApp (+91-8485973835) for fast interview scheduling."
+          }
+        ]}
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Careers', path: '/careers' },
