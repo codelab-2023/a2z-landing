@@ -46,6 +46,10 @@ export default function CareersPage() {
       city: "Rajkot, Surat",
       state: "GJ",
       postalCode: "360004",
+      locations: [
+        { streetAddress: "Rajkot Branch", addressLocality: "Rajkot", addressRegion: "GJ", postalCode: "360004" },
+        { streetAddress: "Simada, Nana Varachha", addressLocality: "Surat", addressRegion: "GJ", postalCode: "395010" },
+      ],
       salary: "₹2.5 – 3.5 LPA + Incentives",
       minSalary: 250000,
       maxSalary: 350000,
@@ -298,6 +302,44 @@ export default function CareersPage() {
                 </button>
               </AnimateOnScroll>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Hiring FAQs & Career Highlights for Candidates & Search Engines */}
+      <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-2">
+            <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#166B82]">
+              CAREERS AT A2Z AARADHYA
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3B48] font-outfit">
+              Why Build Your Career With Us in Surat &amp; Rajkot?
+            </h2>
+            <p className="text-sm text-slate-600 max-w-2xl mx-auto font-medium">
+              Work with India&apos;s Official Amazon Unnati Gold Partner across 7 branches — hands-on exposure to Amazon, Flipkart, Myntra, Meesho, Shopify, and Meta Ads.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-1.5">
+              <h3 className="text-sm font-extrabold text-[#0B3B48]">What job openings are currently available in Surat and Rajkot?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                We are hiring for Business Development Executive (BDE) in Rajkot &amp; Simada, Surat (₹2.5–3.5 LPA + Incentives), E-Commerce Listing Executive in Simada &amp; Adajan, Surat (₹1–1.5 LPA), and Key Account Manager (KAM).
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-1.5">
+              <h3 className="text-sm font-extrabold text-[#0B3B48]">Can freshers apply for E-Commerce jobs in Surat?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Yes! Freshers with graduation, basic computer skills, and MS Excel knowledge can apply for the E-Commerce Listing Executive opening at our Simada &amp; Adajan, Surat branches.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-1.5">
+              <h3 className="text-sm font-extrabold text-[#0B3B48]">How can candidates apply quickly?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Click Apply Now on any open role above, attach your CV/resume, and submit directly to our HR team on WhatsApp (+91-8485973835) for fast interview scheduling.
+              </p>
+            </div>
           </div>
         </div>
       </section>

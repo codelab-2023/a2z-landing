@@ -691,50 +691,21 @@ export default function SEO({
 
     if (Array.isArray(jobs) && jobs.length > 0) {
       for (const job of jobs) {
-        schemaGraph.push({
-          '@type': 'JobPosting',
-          title: job.title,
-          description: `${job.description} Requirements: ${(job.requirements || []).join(', ')}.`,
-          datePosted: job.datePosted || '2026-12-01',
-          validThrough: job.validThrough || '2027-06-30',
-          employmentType: 'FULL_TIME',
-          hiringOrganization: {
-            '@type': 'Organization',
-            name: siteConfig.legalName,
-            sameAs: siteConfig.siteUrl,
-            logo: siteConfig.logoUrl,
+        const buildPlace = (loc) => ({
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: loc.streetAddress || job.location || 'Simada, Nana Varachha',
+            addressLocality: loc.addressLocality || job.city || 'Surat',
+            addressRegion: loc.addressRegion || job.state || 'GJ',
+            postalCode: loc.postalCode || job.postalCode || '395010',
+            addressCountry: 'IN',
           },
-          jobLocation: {
-            '@type': 'Place',
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: job.location || 'Simada, Nana Varachha',
-              addressLocality: job.city || 'Surat',
-              addressRegion: job.state || 'GJ',
-              postalCode: job.postalCode || '395010',
-              addressCountry: 'IN',
-            },
-          },
-          ...(job.minSalary && job.maxSalary
-            ? {
-                baseSalary: {
-                  '@type': 'MonetaryAmount',
-                  currency: 'INR',
-                  value: {
-                    '@type': 'QuantitativeValue',
-                    minValue: job.minSalary,
-                    maxValue: job.maxSalary,
-                    unitText: 'YEAR',
-                  },
-                },
-              }
-            : {}),
         });
-      }
-    }
+        const jobLocations = Array.isArray(job.locations) && job.locations.length > 0
+          ? job.locations.map(buildPlace)
+          : buildPlace({});
 
-    if (Array.isArray(jobs) && jobs.length > 0) {
-      for (const job of jobs) {
         schemaGraph.push({
           '@type': 'JobPosting',
           title: job.title,
@@ -742,23 +713,14 @@ export default function SEO({
           datePosted: job.datePosted || '2026-12-01',
           validThrough: job.validThrough || '2027-06-30',
           employmentType: 'FULL_TIME',
+          directApply: true,
           hiringOrganization: {
             '@type': 'Organization',
             name: siteConfig.legalName,
             sameAs: siteConfig.siteUrl,
             logo: siteConfig.logoUrl,
           },
-          jobLocation: {
-            '@type': 'Place',
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: job.location || 'Simada, Nana Varachha',
-              addressLocality: job.city || 'Surat',
-              addressRegion: job.state || 'GJ',
-              postalCode: job.postalCode || '395010',
-              addressCountry: 'IN',
-            },
-          },
+          jobLocation: jobLocations,
           ...(job.minSalary && job.maxSalary
             ? {
                 baseSalary: {
