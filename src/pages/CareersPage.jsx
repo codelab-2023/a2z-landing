@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Briefcase, MapPin, DollarSign, X, Upload, CheckCircle2, 
+  Briefcase, MapPin, IndianRupee, X, Upload, CheckCircle2, 
   ArrowRight, AlertCircle 
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
@@ -275,7 +275,7 @@ export default function CareersPage() {
                     </div>
                     
                     <div className="flex items-center gap-2 text-xs text-[#0B3B48] dark:text-emerald-400 font-extrabold">
-                      <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <IndianRupee className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span>{job.salary}</span>
                     </div>
                   </div>
