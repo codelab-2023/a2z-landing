@@ -42,8 +42,8 @@ export default function CareersPage() {
       id: 1,
       title: "Business Development Executive (BDE)",
       department: "Sales & Client Acquisition",
-      location: "Rajkot",
-      city: "Rajkot",
+      location: "Rajkot & Simada, Surat",
+      city: "Rajkot, Surat",
       state: "GJ",
       postalCode: "360004",
       salary: "₹2.5 – 3.5 LPA + Incentives",
@@ -101,30 +101,6 @@ export default function CareersPage() {
         "Account Health Monitoring & Performance Analysis",
         "Inventory, Orders & Marketplace Operations Management",
         "Strong Client Communication and Account Management Skills"
-      ]
-    },
-    {
-      id: 4,
-      title: "Sales Manager",
-      department: "Sales & Leadership",
-      location: "Simada, Surat",
-      city: "Surat",
-      state: "GJ",
-      postalCode: "395010",
-      salary: "₹3 – 3.5 LPA",
-      minSalary: 300000,
-      maxSalary: 350000,
-      description: "Lead the sales team, drive revenue growth, acquire new clients, and achieve business development targets.",
-      requirements: [
-        "Lead and Manage the Sales Team",
-        "Develop and Execute Sales Strategies",
-        "Generate New Business Opportunities",
-        "Achieve Monthly and Quarterly Sales Targets",
-        "Handle Client Meetings and Negotiations",
-        "Monitor Sales Performance and Team Productivity",
-        "Build and Maintain Strong Client Relationships",
-        "Drive Revenue Growth and Business Expansion",
-        "Prepare Sales Reports and Performance Updates"
       ]
     }
   ];
@@ -221,15 +197,15 @@ export default function CareersPage() {
   return (
     <div className="pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-20">
       <SEO
-        title="Ecommerce Jobs in Surat & Rajkot | BDE, Listing Executive, KAM & Sales Manager | A2Z Aaradhya"
-        description="Now hiring in Surat (Simada & Adajan) and Rajkot! Apply for Business Development Executive (BDE - ₹2.5-3.5 LPA + Incentives), E-Commerce Listing Executive (Freshers), Key Account Manager (KAM), and Sales Manager (₹3-3.5 LPA) at A2Z Aaradhya."
-        keywords="business development executive job rajkot, bde vacancy rajkot, ecommerce listing executive job surat, fresher ecommerce job simada adajan surat, key account manager amazon flipkart meesho myntra job, sales manager job simada surat, ecommerce jobs in surat gujarat, A2Z Aaradhya careers, urgent hiring surat rajkot"
+        title="Ecommerce Jobs in Surat & Rajkot | BDE, Listing Executive & KAM | A2Z Aaradhya"
+        description="Now hiring in Surat (Simada & Adajan) and Rajkot! Apply for Business Development Executive (BDE - Rajkot & Simada, Surat, ₹2.5-3.5 LPA + Incentives), E-Commerce Listing Executive (Freshers), and Key Account Manager (KAM) at A2Z Aaradhya."
+        keywords="business development executive job rajkot, business development executive job simada surat, bde vacancy rajkot surat, ecommerce listing executive job surat, fresher ecommerce job simada adajan surat, key account manager amazon flipkart meesho myntra job, ecommerce jobs in surat gujarat, A2Z Aaradhya careers, urgent hiring surat rajkot"
         canonicalPath="/careers"
         jobs={jobRoles}
         faqs={[
           {
             question: "What job openings are currently available at A2Z Aaradhya in Surat and Rajkot?",
-            answer: "A2Z Aaradhya is currently hiring for Business Development Executive (BDE) in Rajkot (₹2.5–3.5 LPA + Incentives), E-Commerce Listing Executive in Simada & Adajan, Surat (₹1–1.5 LPA, freshers welcome), Key Account Manager (KAM) for Amazon/Flipkart/Meesho/Myntra, and Sales Manager in Simada, Surat (₹3–3.5 LPA)."
+            answer: "A2Z Aaradhya is currently hiring for Business Development Executive (BDE) in Rajkot & Simada, Surat (₹2.5–3.5 LPA + Incentives), E-Commerce Listing Executive in Simada & Adajan, Surat (₹1–1.5 LPA, freshers welcome), and Key Account Manager (KAM) for Amazon/Flipkart/Meesho/Myntra."
           },
           {
             question: "Can freshers apply for E-Commerce jobs at A2Z Aaradhya in Surat?",
