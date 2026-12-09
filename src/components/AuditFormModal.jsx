@@ -10,9 +10,11 @@ import {
   FileBadge2,
   TrendingUp,
   ArrowRight,
+  Loader2,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import confetti from 'canvas-confetti';
+import useLeadSubmission, { warmLeadApi } from '../hooks/useLeadSubmission';
 
 function sanitizeText(str = '') {
   return str.replace(/[<>'"`;]/g, '').trim();
@@ -22,7 +24,7 @@ const MODAL_CONFIGS = {
   'amazon-account-management': {
     badge: 'Amazon SPN Partner',
     title: 'Scale Your Amazon India Store',
-    subtitle: 'Share your Amazon seller details and GSTIN for a free account audit, PPC review, and Buy Box strategy.',
+    subtitle: 'Share your Amazon seller details and GST registration status for a free account audit, PPC review, and Buy Box strategy.',
     panelBg: 'bg-[#232F3E]',
     accentText: 'text-[#D97706] dark:text-[#FF9900]',
     statBorder: 'border-amber-200 dark:border-amber-500/30',
@@ -31,7 +33,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Store / Brand Name',
     extraPlaceholder: 'e.g. Aarav Lifestyle',
     ctaText: 'Get Amazon Growth Plan',
-    targetPhone: '919737891687',
   },
   'flipkart-account-management': {
     badge: 'Flipkart Growth Specialist',
@@ -45,7 +46,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Seller / Brand Name',
     extraPlaceholder: 'e.g. UrbanKart Retail',
     ctaText: 'Get Flipkart Growth Plan',
-    targetPhone: '919737891687',
   },
   'meesho-account-management': {
     badge: 'Meesho High-Volume Partner',
@@ -59,7 +59,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Supplier / Brand Name',
     extraPlaceholder: 'e.g. Surat Ethnic Hub',
     ctaText: 'Get Meesho Growth Plan',
-    targetPhone: '919737891687',
   },
   '3months': {
     badge: '3 Months FREE Offer',
@@ -74,7 +73,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'What Do You Plan to Sell? (Product / Category)',
     extraPlaceholder: 'e.g. Clothing, Electronics, Home Decor...',
     ctaText: 'Apply for 3 Months FREE',
-    targetPhone: '919737891687',
   },
   'new-seller-setup': {
     badge: 'New Seller Launch • 3 Months FREE',
@@ -89,7 +87,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'What Do You Plan to Sell? (Product / Category)',
     extraPlaceholder: 'e.g. Clothing, Electronics, Home Decor...',
     ctaText: 'Claim New Seller Offer',
-    targetPhone: '919737891687',
   },
   'amazon-brand-store': {
     badge: 'Amazon Brand Registry',
@@ -103,7 +100,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Registered Brand Name',
     extraPlaceholder: 'e.g. Solara Naturals',
     ctaText: 'Get Brand Store Quote',
-    targetPhone: '919737891687',
   },
   'myntra-account-management': {
     badge: 'Myntra Fashion Partner',
@@ -117,7 +113,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Fashion Brand / Category',
     extraPlaceholder: 'e.g. Women Ethnic Wear, Footwear, Menswear',
     ctaText: 'Connect with Myntra Specialist',
-    targetPhone: '919737891687',
   },
   'account-reinstatement': {
     badge: 'Urgent Reinstatement Desk',
@@ -131,7 +126,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Platform & Suspension Details',
     extraPlaceholder: 'e.g. Amazon / Flipkart / Meesho suspension reason',
     ctaText: 'Get Urgent Reinstatement Help',
-    targetPhone: '919737891687',
   },
   'social-media-management': {
     badge: 'Social Media & Meta Ads',
@@ -145,7 +139,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Instagram Handle / Business Name',
     extraPlaceholder: 'e.g. @yourbrand or Brand Name',
     ctaText: 'Get Social Media Plan',
-    targetPhone: '919737891687',
   },
   'shopify-development': {
     badge: 'Shopify D2C Experts',
@@ -160,7 +153,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Store / Brand Name & Notes',
     extraPlaceholder: 'e.g. 50 products, Razorpay UPI, Shiprocket...',
     ctaText: 'Get Shopify Quote',
-    targetPhone: '919825254810',
   },
   'wordpress-development': {
     badge: 'WooCommerce & WordPress',
@@ -175,7 +167,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Business Name & Project Notes',
     extraPlaceholder: 'e.g. B2B catalog, Razorpay, GST invoicing...',
     ctaText: 'Get WooCommerce Quote',
-    targetPhone: '919825254810',
   },
   'website-development': {
     badge: 'Custom Web Development',
@@ -190,7 +181,6 @@ const MODAL_CONFIGS = {
     extraLabel: 'Project Details / Features Needed',
     extraPlaceholder: 'e.g. Custom UI, payment gateway, admin panel...',
     ctaText: 'Get Website Quote',
-    targetPhone: '919825254810',
   },
 };
 
@@ -231,7 +221,7 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
     name: '',
     phone: '',
     city: '',
-    gstNumber: '',
+    gstStatus: '',
     extraField: '',
     marketplace: '1. Amazon Account Management',
     botTrap: '',
@@ -239,15 +229,16 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
 
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const { isSubmitting, submitLead } = useLeadSubmission();
 
   useEffect(() => {
     if (isOpen) {
+      warmLeadApi();
       setErrorMsg('');
       setSubmitted(false);
       setFormData((prev) => ({
         ...prev,
-        gstNumber: '',
+        gstStatus: '',
         extraField: '',
       }));
       document.body.style.overflow = 'hidden';
@@ -272,7 +263,6 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
     const cleanName = sanitizeText(formData.name).slice(0, 80);
     const cleanPhone = sanitizeText(formData.phone).replace(/[\s\-()]+/g, '').slice(0, 16);
     const cleanCity = sanitizeText(formData.city).slice(0, 80);
-    const cleanGst = sanitizeText(formData.gstNumber).toUpperCase().replace(/\s+/g, '').slice(0, 15);
 
     if (!cleanName || cleanName.length < 2) {
       setErrorMsg('Please enter a valid Full Name (at least 2 characters).');
@@ -289,38 +279,42 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
       return false;
     }
 
-    if (showGstField) {
-      const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
-      if (!cleanGst || !gstRegex.test(cleanGst)) {
-        setErrorMsg('Please enter a valid 15-character GST Number (e.g. 24ABCDE1234F1Z5).');
-        return false;
-      }
+    if (showGstField && !['Yes', 'No'].includes(formData.gstStatus)) {
+      setErrorMsg('Please select Yes or No for GST registration.');
+      return false;
     }
 
-    return { cleanName, cleanPhone, cleanCity, cleanGst };
+    return { cleanName, cleanPhone, cleanCity };
   };
 
-  const handleWhatsApp = () => {
-    if (isProcessing) return;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
     const valid = validateForm();
     if (!valid) return;
 
-    const { cleanName, cleanPhone, cleanCity, cleanGst } = valid;
-    setIsProcessing(true);
+    const { cleanName, cleanPhone, cleanCity } = valid;
+    const serviceLabel = config ? config.title : formData.marketplace;
+    try {
+      const saved = await submitLead({
+        source: 'Service enquiry',
+        name: cleanName,
+        phone: cleanPhone,
+        city: cleanCity,
+        service: serviceLabel,
+        gstStatus: showGstField ? formData.gstStatus : '',
+        details: formData.extraField.trim(),
+      });
+      if (!saved) return;
+    } catch (error) {
+      setErrorMsg(error.message);
+      return;
+    }
+
+    setSubmitted(true);
     try {
       confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
     } catch (err) {}
-
-    const serviceLabel = config ? config.title : formData.marketplace;
-    const focusLine = isGenericModal ? `\n• Service Required: ${formData.marketplace}` : '';
-    const gstLine = showGstField ? `\n• GST Number: ${cleanGst}` : '';
-    const extraLine = formData.extraField
-      ? `\n• ${config?.extraLabel || 'Details'}: ${sanitizeText(formData.extraField)}`
-      : '';
-
-    const msg = `Hello A2Z Aaradhya,\nI would like to enquire about *${serviceLabel}*.\n\n• Name: ${cleanName}\n• Phone: ${cleanPhone}\n• City: ${cleanCity}${gstLine}${focusLine}${extraLine}\n\nKindly share the roadmap and next steps.`;
-
-    const targetPhone = config?.targetPhone || '919737891687';
 
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'Lead', {
@@ -338,9 +332,6 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
       });
     }
 
-    window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
-    setIsProcessing(false);
   };
 
   const handleReset = () => {
@@ -350,7 +341,7 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
       name: '',
       phone: '',
       city: '',
-      gstNumber: '',
+      gstStatus: '',
       extraField: '',
       marketplace: '1. Amazon Account Management',
       botTrap: '',
@@ -452,13 +443,13 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
                 </div>
 
                 {errorMsg && (
-                  <div className="flex items-center gap-2 p-2.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl text-xs font-bold">
+                  <div role="alert" className="flex items-center gap-2 p-2.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl text-xs font-bold">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
 
-                <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
+                <form onSubmit={handleSubmit} noValidate className="space-y-3">
                   <input
                     type="text"
                     name="website_url_field"
@@ -505,8 +496,8 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
                     </div>
                   </div>
 
-                  {/* Row 2: City & Conditional GST Number */}
-                  <div className={`grid grid-cols-1 ${showGstField ? 'sm:grid-cols-2' : ''} gap-3`}>
+                  {/* Row 2: City and GST registration */}
+                  <div className={`grid grid-cols-1 items-end ${showGstField ? 'sm:grid-cols-2' : ''} gap-3`}>
                     <div className="relative">
                       <Building className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
@@ -524,21 +515,33 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
                     </div>
 
                     {showGstField && (
-                      <div className="relative">
-                        <FileBadge2 className="w-4 h-4 text-amber-600 dark:text-amber-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                        <input
-                          type="text"
-                          required
-                          maxLength={15}
-                          placeholder="GST Number (GSTIN) *"
-                          value={formData.gstNumber}
-                          onChange={(e) => {
-                            setErrorMsg('');
-                            setFormData({ ...formData, gstNumber: e.target.value.toUpperCase() });
-                          }}
-                          className="w-full py-2.5 pl-9 pr-3 rounded-xl bg-amber-50/70 dark:bg-slate-900 border border-amber-300 dark:border-amber-600/60 text-slate-900 dark:text-white text-xs sm:text-sm font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-amber-500"
-                        />
-                      </div>
+                      <fieldset className="min-w-0">
+                        <legend className="mb-1 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+                          <FileBadge2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                          GST registered? *
+                        </legend>
+                        <div className="grid grid-cols-2 gap-2">
+                          {['Yes', 'No'].map((option) => (
+                            <label key={option} className="relative cursor-pointer">
+                              <input
+                                type="radio"
+                                name="gstStatus"
+                                value={option}
+                                checked={formData.gstStatus === option}
+                                required
+                                onChange={() => {
+                                  setErrorMsg('');
+                                  setFormData((prev) => ({ ...prev, gstStatus: option }));
+                                }}
+                                className="peer sr-only"
+                              />
+                              <span className="flex min-h-10 items-center justify-center rounded-xl border border-amber-300 bg-amber-50/70 px-2 text-xs font-bold text-amber-950 transition-colors hover:bg-amber-100 peer-checked:border-amber-700 peer-checked:bg-amber-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-amber-500 peer-focus-visible:ring-offset-2 dark:border-amber-600/60 dark:bg-slate-900 dark:text-amber-200 dark:hover:bg-amber-950 dark:peer-checked:border-amber-400 dark:peer-checked:bg-amber-400 dark:peer-checked:text-slate-950 dark:peer-focus-visible:ring-offset-slate-950 sm:text-sm">
+                                {option}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
                     )}
                   </div>
 
@@ -583,13 +586,16 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
                   {/* Pill CTA Button */}
                   <div className="pt-1.5 space-y-2">
                     <button
-                      type="button"
-                      onClick={handleWhatsApp}
-                      disabled={isProcessing}
+                      type="submit"
+                      disabled={isSubmitting}
                       className={`w-full py-3.5 px-6 font-extrabold rounded-full shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-xs sm:text-sm transform hover:-translate-y-0.5 disabled:opacity-75 cursor-pointer ${btnClass}`}
                     >
-                      <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
-                      <span>{config?.ctaText || 'Get Free Consultation'}</span>
+                      {isSubmitting ? (
+                        <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                      ) : (
+                        <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
+                      )}
+                      <span>{isSubmitting ? 'Submitting…' : (config?.ctaText || 'Get Free Consultation')}</span>
                       <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
 
@@ -625,10 +631,10 @@ export default function AuditFormModal({ isOpen, onClose, modalType }) {
                 <span className="text-slate-500 dark:text-slate-400">City:</span>
                 <span>{formData.city}</span>
               </div>
-              {showGstField && formData.gstNumber && (
+              {showGstField && formData.gstStatus && (
                 <div className="flex justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">GSTIN:</span>
-                  <span className="font-bold">{formData.gstNumber}</span>
+                  <span className="text-slate-500 dark:text-slate-400">GST registered:</span>
+                  <span className="font-bold">{formData.gstStatus}</span>
                 </div>
               )}
               <div className="flex justify-between gap-2">

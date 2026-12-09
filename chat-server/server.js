@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { registerLeadIntake } from './lead-intake.js';
 
 const { Pool } = pg;
 
@@ -331,12 +332,13 @@ function verifyAdmin(req, res, next) {
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
+const allowedOrigins = new Set((process.env.ALLOWED_ORIGIN || 'https://a2z-aaradhya.com').split(',').map((origin) => origin.trim()));
+if (allowedOrigins.has('https://a2z-aaradhya.com')) allowedOrigins.add('https://www.a2z-aaradhya.com');
 app.use(
   cors({
     origin: (origin, cb) => {
       if (!origin) return cb(null, true);
-      const allowed = (process.env.ALLOWED_ORIGIN || 'https://a2z-aaradhya.com').split(',').map((s) => s.trim());
-      if (allowed.includes(origin) || /^http:\/\/localhost:\d+$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) {
+      if (allowedOrigins.has(origin) || /^http:\/\/localhost:\d+$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) {
         return cb(null, true);
       }
       return cb(new Error('CORS blocked'));
@@ -344,6 +346,7 @@ app.use(
   })
 );
 app.use(express.json({ limit: '32kb' }));
+registerLeadIntake(app);
 
 const chatLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

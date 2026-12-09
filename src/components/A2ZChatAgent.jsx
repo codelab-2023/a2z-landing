@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X, Send, User, Phone, CheckCircle2, Pencil, AlertCircle } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import AdvisorAvatarImg from '../images/chat-advisor-icon.webp';
+import useLeadSubmission from '../hooks/useLeadSubmission';
 
 function renderMessageText(text, navigate) {
   const parts = String(text || '').split(/(https:\/\/a2z-aaradhya\.com[^\s),.!?;:]*)/g);
@@ -149,6 +150,7 @@ export default function A2ZChatAgent() {
     Boolean(initial?.leadSaved && !validateLeadForm(initial?.leadName || '', initial?.leadPhone || ''))
   );
   const [leadError, setLeadError] = useState('');
+  const { isSubmitting: isSavingLead, submitLead } = useLeadSubmission();
   const [isEditingLead, setIsEditingLead] = useState(false);
   const [sending, setSending] = useState(false);
   const [showTeaser, setShowTeaser] = useState(false);
@@ -241,8 +243,9 @@ export default function A2ZChatAgent() {
     setSending(false);
   };
 
-  const handleSaveLead = (e) => {
+  const handleSaveLead = async (e) => {
     e.preventDefault();
+    if (isSavingLead) return;
     const digits = leadPhone.replace(/\D/g, '');
     const err = validateLeadForm(leadName, digits);
     if (err) {
@@ -250,6 +253,21 @@ export default function A2ZChatAgent() {
       return;
     }
     setLeadError('');
+    if (!isEditingLead) {
+      try {
+        const saved = await submitLead({
+          source: 'Website chat',
+          name: leadName.trim(),
+          phone: digits,
+          details: pendingPrompt,
+        });
+        if (!saved) return;
+      } catch (error) {
+        setLeadError(error.message);
+        return;
+      }
+    }
+
     setLeadPhone(digits);
     setLeadSaved(true);
     if (isEditingLead) {
@@ -453,9 +471,10 @@ export default function A2ZChatAgent() {
               <div className="flex items-center gap-2 pt-1">
                 <button
                   type="submit"
+                  disabled={isSavingLead}
                   className="flex-1 py-2.5 rounded-xl bg-[#166B82] hover:bg-[#0F5265] text-white text-xs sm:text-sm font-extrabold shadow-md transition-colors cursor-pointer"
                 >
-                  {isEditingLead ? 'Save & Continue Chat' : 'Start Chat'}
+                  {isSavingLead ? 'Submitting…' : (isEditingLead ? 'Save & Continue Chat' : 'Start Chat')}
                 </button>
                 {isEditingLead && (
                   <button

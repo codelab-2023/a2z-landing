@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Phone, Mail, CheckCircle2, ShieldCheck, Clock,
-  AlertCircle, AlertTriangle, Instagram, Facebook, Linkedin, Youtube, ExternalLink
+  AlertCircle, AlertTriangle, Instagram, Facebook, Linkedin, Youtube, ExternalLink, Loader2
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import SEO from '../components/SEO';
 import confetti from 'canvas-confetti';
+import useLeadSubmission, { warmLeadApi } from '../hooks/useLeadSubmission';
 
 // Sanitize user text inputs to prevent XSS / malicious injection
 function sanitizeText(str = '') {
@@ -24,10 +25,14 @@ export default function ContactPage() {
 
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { isSubmitting, submitLead } = useLeadSubmission();
 
-  const handleWhatsAppSubmit = (e) => {
-    if (e) e.preventDefault();
+  useEffect(() => {
+    warmLeadApi();
+  }, []);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     if (isSubmitting) return;
     setErrorMsg('');
 
@@ -40,7 +45,7 @@ export default function ContactPage() {
     const cleanName = sanitizeText(formData.name).slice(0, 80);
     const cleanPhone = sanitizeText(formData.phone).replace(/[\s\-()]+/g, '').slice(0, 16);
     const cleanCity = sanitizeText(formData.city).slice(0, 80);
-    const cleanMsg = sanitizeText(formData.message).slice(0, 1000);
+    const cleanMsg = formData.message.trim().slice(0, 1000);
 
     if (!cleanName || cleanName.length < 2) {
       setErrorMsg('Please enter your full name (at least 2 characters).');
@@ -58,9 +63,22 @@ export default function ContactPage() {
       return;
     }
 
-    const isWeb = formData.marketplace?.includes('Website Development');
-    const targetPhone = isWeb ? '919825254810' : '919737891687';
-    const msg = `Hello A2Z Aaradhya,\nI would like to schedule a Free Account Strategy for ${formData.marketplace}!\n\n• Name: ${cleanName}\n• Phone: ${cleanPhone}\n• City: ${cleanCity}${cleanMsg ? `\n• Message: ${cleanMsg}` : ''}\n\nPlease get in touch with me.`;
+    try {
+      const saved = await submitLead({
+        source: 'Contact form',
+        name: cleanName,
+        phone: cleanPhone,
+        city: cleanCity,
+        service: formData.marketplace,
+        details: cleanMsg,
+      });
+      if (!saved) return;
+    } catch (error) {
+      setErrorMsg(error.message);
+      return;
+    }
+
+    setSubmitted(true);
     // Meta Pixel Lead Event Tracking
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'Lead', {
@@ -79,11 +97,9 @@ export default function ContactPage() {
       });
     }
 
-    window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     try {
       confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
     } catch (err) { }
-    setSubmitted(true);
   };
 
   return (
@@ -271,7 +287,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-6 flex flex-col justify-between order-1 lg:order-2">
 
             {!submitted ? (
-              <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3B48] font-outfit">
                     Schedule Free Account Strategy
@@ -401,13 +417,18 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Submit on WhatsApp */}
+                {/* Submit enquiry */}
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold text-base rounded-2xl shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2.5 transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <WhatsAppIcon className="w-5 h-5 fill-white" />
-                  <span>Submit Strategy Request on WhatsApp</span>
+                  {isSubmitting ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <WhatsAppIcon className="w-5 h-5 fill-white" />
+                  )}
+                  <span>{isSubmitting ? 'Submitting…' : 'Submit Strategy Request'}</span>
                 </button>
 
                 <p className="text-[11px] text-slate-500 text-center font-medium">
@@ -421,7 +442,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-3xl font-extrabold text-slate-900 font-outfit">Strategy Request Received!</h3>
                 <p className="text-sm text-slate-600 max-w-sm mx-auto font-medium">
-                  Thank you <strong className="text-[#166B82]">{formData.name}</strong>! Your senior platform manager has been assigned.
+                  Thank you <strong className="text-[#166B82]">{formData.name}</strong>! Our team will get in touch.
                 </p>
 
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-1.5 font-semibold text-left max-w-sm mx-auto">
@@ -441,7 +462,7 @@ export default function ContactPage() {
 
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href={`https://wa.me/919737891687?text=${encodeURIComponent(`Hello A2Z Aaradhya, I just submitted a contact request for ${formData.marketplace}! Name: ${formData.name}, Phone: ${formData.phone}, City: ${formData.city}`)}`}
+                    href="https://wa.me/919737891687"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-md text-sm transition-all"
@@ -455,7 +476,7 @@ export default function ContactPage() {
                         name: '',
                         phone: '',
                         city: '',
-                        marketplace: 'Amazon',
+                        marketplace: '1. Amazon Account Management',
                         message: '',
                         botTrap: ''
                       });
