@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 
 const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const leadApiBase = (import.meta.env.VITE_CHAT_API_URL
-  || (import.meta.env.DEV || isLocal ? '/chat-api' : 'https://a2z-chat-api.onrender.com')).replace(/\/$/, '');
+const leadApiBase = (import.meta.env.VITE_LEADS_API_URL
+  || import.meta.env.VITE_CHAT_API_URL
+  || (import.meta.env.DEV || isLocal ? '/chat-api' : 'https://a2z-aaradhya-leads.onrender.com')).replace(/\/$/, '');
 
 export function warmLeadApi() {
   fetch(`${leadApiBase}/api/health`).catch(() => {});
